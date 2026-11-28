@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anotasi Manual 150 Ulasan WFC (Blind Gold Sample)</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e2ddd3;
+      --text: #1c1917;
+      --muted: #6b655c;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --pos: #15803d;
+      --pos-bg: #dcfce7;
+      --pos-border: #86efac;
+      --neg: #b91c1c;
+      --neg-bg: #fee2e2;
+      --neg-border: #fca5a5;
+      --neu: #b45309;
+      --neu-bg: #fef3c7;
+      --neu-border: #fcd34d;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .title-wrap p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .annotator-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      font: inherit;
+      font-size: 13.5px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    button {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease, transform 0.05s ease;
+    }
+
+    button:hover { background: var(--surface-soft); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e40af; }
+
+    .btn-success {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+    .btn-success:hover { background: #115e59; }
+
+    .btn-danger-ghost {
+      color: var(--neg);
+      border-color: #f3d0d0;
+      background: #fffafa;
+      font-size: 12.5px;
+      padding: 6px 10px;
+    }
+    .btn-danger-ghost:hover { background: var(--neg-bg); }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e7e2d8;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #0f766e;
+      transition: width 0.2s ease;
+    }
+
+    .filter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-tab {
+      padding: 5px 11px;
+      font-size: 12.5px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+    }
+    .pill-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .jump-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #efeae0;
+      color: #44403c;
+    }
+
+    .badge-star { background: #fef3c7; color: #92400e; }
+    .badge-done { background: var(--pos-bg); color: var(--pos); }
+    .badge-todo { background: #f3f4f6; color: #4b5563; }
+
+    .place-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+
+    .review-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 16px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .aspect-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .aspect-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfbf8;
+    }
+
+    .aspect-info {
+      flex: 1 1 230px;
+      min-width: 210px;
+    }
+
+    .aspect-title {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .aspect-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .choice-btn {
+      padding: 7px 11px;
+      font-size: 13px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      min-width: 78px;
+    }
+
+    .choice-btn.sel-none {
+      background: #e7e5e4;
+      border-color: #78716c;
+      color: #1c1917;
+    }
+
+    .choice-btn.sel-P {
+      background: var(--pos-bg);
+      border-color: var(--pos);
+      color: var(--pos);
+    }
+
+    .choice-btn.sel-N {
+      background: var(--neg-bg);
+      border-color: var(--neg);
+      color: var(--neg);
+    }
+
+    .choice-btn.sel-0 {
+      background: var(--neu-bg);
+      border-color: var(--neu);
+      color: var(--neu);
+    }
+
+    .notes-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .notes-wrap label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .notes-wrap input { width: 100%; }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-left, .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .guide-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--accent);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+
+    .guide-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .status-toast {
+      font-size: 12.5px;
+      color: var(--pos);
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .card { padding: 12px 13px; }
+      .choice-btn { flex: 1 1 auto; min-width: 64px; padding: 8px 6px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card topbar">
+      <div class="title-wrap">
+        <h1>Anotasi Manual 150 Ulasan WFC</h1>
+        <p>Penilaian blind per individu (tersimpan otomatis per profil penilai di browser)</p>
+      </div>
+      <div class="annotator-controls">
+        <label for="annotatorSelect" style="font-size:13px;font-weight:600;">Penilai:</label>
+        <select id="annotatorSelect"></select>
+        <button type="button" id="addAnnotatorBtn">+ Penilai</button>
+      </div>
+    </div>
+
+    <div class="card progress-wrap">
+      <div class="progress-row">
+        <div>
+          <strong id="progressText">0 / 150 diperiksa</strong>
+          <span id="annotatorSlugLabel" style="color:var(--muted);margin-left:8px;"></span>
+        </div>
+        <div class="status-toast" id="statusToast"></div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <div class="filter-nav">
+        <div class="pill-group">
+          <button type="button" class="pill-tab active" data-filter="all">Semua (150)</button>
+          <button type="button" class="pill-tab" data-filter="todo">Belum Diperiksa</button>
+          <button type="button" class="pill-tab" data-filter="done">Sudah Diperiksa</button>
+        </div>
+        <div class="jump-wrap">
+          <label for="jumpSelect">Loncat:</label>
+          <select id="jumpSelect"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <details class="guide-details">
+        <summary>Panduan Singkat Pengisian (Klik untuk buka/tutup)</summary>
+        <div class="guide-grid">
+          <div class="guide-item"><strong>P (+) Positif</strong><br/>Aspek disebut bagus atau mendukung WFC (misal: WiFi kencang, tidak terlalu mahal, tempat cozy).</div>
+          <div class="guide-item"><strong>N (-) Negatif</strong><br/>Aspek dikeluhkan atau mengganggu WFC (misal: WiFi lemot/tidak ada, ramai sesak, harga mahal, dilarang laptop).</div>
+          <div class="guide-item"><strong>0 Netral / Campur</strong><br/>Disebut biasa saja, atau ada pujian dan keluhan yang seimbang dalam satu aspek yang sama.</div>
+          <div class="guide-item"><strong>Tidak Dibahas</strong><br/>Biarkan ini terpilih jika ulasan tidak membicarakan aspek tersebut sama sekali.</div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" id="mainCard">
+      <div class="review-header">
+        <div class="badge-group">
+          <span class="badge" id="badgeSampleId">GS_001</span>
+          <span class="badge badge-star" id="badgeRating">5*</span>
+          <span class="badge" id="badgeYear">2026</span>
+          <span class="badge badge-todo" id="badgeStatus">Belum Diperiksa</span>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);" id="positionLabel">Item 1 dari 150</span>
+      </div>
+
+      <h2 class="place-name" id="placeNameLabel">-</h2>
+      <div class="review-box" id="reviewTextLabel">-</div>
+
+      <div class="aspect-list" id="aspectList"></div>
+
+      <div class="notes-wrap">
+        <label for="notesInput">Catatan opsional (misal: sarkasme, kalimat rancu, atau alasan pilihan):</label>
+        <input type="text" id="notesInput" placeholder="Boleh dikosongkan..." />
+      </div>
+
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button type="button" id="prevBtn">&larr; Sebelumnya</button>
+          <button type="button" class="btn-primary" id="saveNextBtn">Simpan &amp; Lanjut &rarr;</button>
+        </div>
+        <div class="nav-right">
+          <button type="button" class="btn-success" id="downloadBtn">Download CSV</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card footer-tools">
+      <div>Shortcut keyboard: <strong>Alt + Panah Kiri/Kanan</strong> untuk pindah, <strong>Ctrl + Enter</strong> untuk Simpan &amp; Lanjut.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="file" id="importCsvInput" accept=".csv" style="display:none;" />
+        <button type="button" id="importCsvBtn">Import CSV Lama</button>
+        <button type="button" class="btn-danger-ghost" id="resetAnnotatorBtn">Reset Penilai Ini</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+      const MODE = "anotasi_150";
+      const ACTIVE_KEY = "wfc_suite_active_annotator";
+      function slugifyPre(s) {
+        return (String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")) || "penilai";
+      }
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qSlug = params.get("annotator");
+        const qName = params.get("name");
+        const saved = JSON.parse(window.localStorage.getItem(ACTIVE_KEY) || "null");
+        if (qSlug || (saved && saved.slug)) {
+          const targetSlug = slugifyPre(qSlug || saved.slug);
+          const targetLabel = (qName || (saved && saved.label) || targetSlug).trim();
+          window.localStorage.setItem(ACTIVE_KEY, JSON.stringify({ slug: targetSlug, label: targetLabel }));
+          const pKey = MODE === "anotasi_150" ? "wfc_gold150_profiles_v1" : "wfc_val30_profiles_v1";
+          const aKey = MODE === "anotasi_150" ? "wfc_gold150_active_slug_v1" : "wfc_val30_active_v1";
+          const curProfiles = JSON.parse(window.localStorage.getItem(pKey) || "[]");
+          const cleanProfiles = Array.isArray(curProfiles) ? curProfiles.slice() : [];
+          if (!cleanProfiles.some(p => p.slug === targetSlug)) {
+            cleanProfiles.unshift({ slug: targetSlug, label: targetLabel });
+          }
+          window.localStorage.setItem(pKey, JSON.stringify(cleanProfiles));
+          window.localStorage.setItem(aKey, targetSlug);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    const SAMPLES = [{"sample_id": "GS_001", "place_name": "Teras Makan Hararu (Rice - Ramen - Snack - Coffee)", "rating": "5", "estimated_year": "2023", "review_text": "Harga ramen yang murah ditambah suasana yang cozy dan enak dibuat hangout bareng temen, keluarga, sampe rekan kerja"}, {"sample_id": "GS_002", "place_name": "Kafe 27 Sumatera", "rating": "5", "estimated_year": "2023", "review_text": "Tempat nongkrong yang nyaman dengan banyak pilihan menu makanan dan minuman yang enak. Ada smoking area yang terpisah jadi gak perlu khawatir bakal terganggu asap rokok."}, {"sample_id": "GS_003", "place_name": "MIDNIGHTBAKER Dharmahusada", "rating": "2", "estimated_year": "2026", "review_text": "Pelayanan buruk beli dan bayar tp yg di beli tidak di kasih , malah di bilang belum bayar pdhl sy sudah 3x kesini karena roti oke , but sorry 3x bad pelayanan cukup!!!"}, {"sample_id": "GS_004", "place_name": "Cal•Do Cafe - Tenggilis Mejoyo", "rating": "5", "estimated_year": "2026", "review_text": "Kafe ini enak bgt tempatnya cozy, cocok buat kerja atau nongki. Order Sate Taichan, Nasi Goreng Caldo, Pisang Keju, Platter dan Nasi Ayam Geprek . Sate Taichannya juara💡Pelayanan juga ramah, Toiletnya pun juga bersih. ⭐️⭐️⭐️⭐️ …"}, {"sample_id": "GS_005", "place_name": "Kopitagram - Tenggilis", "rating": "5", "estimated_year": "2023", "review_text": "Tempat nya cozy banget asik poooollll"}, {"sample_id": "GS_006", "place_name": "BM Coffee Surabaya -Merr", "rating": "1", "estimated_year": "2025", "review_text": "Kecewa banget, pelayanan nya kurang, waktu mau pesen makanan, tp baru bilang untuk makana khusus yg reservasi, yg ngga reservasi malah adanya cuman bisa pesen pastry aja, pegawai nya juga pada diemm aja seharusnya memberi informasi yg lengkap dan jelas, tolong tingkatkan pelayanan nya"}, {"sample_id": "GS_007", "place_name": "TOMORO COFFEE - TAMBAKSARI", "rating": "3", "estimated_year": "2025", "review_text": "Pelayanannya bagus, ramah, tapi cukup lama menunggu pesanannya. Saran agar ditambah colokan utk meja yg ditengah, karna cukup minim colokan. Suasana nyaman, tempatnya besar. Yg di lantai 2 jg sangat luas tapi khusus smoking, smoga area yg …"}, {"sample_id": "GS_008", "place_name": "NESC COFFEE", "rating": "5", "estimated_year": "2025", "review_text": "Pesan Iju matcha, strawberry smoothies, caesar salad, cordon blue. Semua menunya enakkk. Ada live musicnya juga. Overall rekomended buat nongkrong santai. Oh iya, tempatnya juga luas jadi dateng rame rame pun gaperlu khawatir."}, {"sample_id": "GS_009", "place_name": "Kafé Asa - Galaxy Mall 3", "rating": "5", "estimated_year": "2025", "review_text": "Salah satu cafe yang cozy banget buat kerja, pernah beberapa kali mengerjakan tugas disini. Ga mengira juga kalau lokasinya di tengah mall gede. Cafe ini juga satu lokasi sama Gereja ICA atau International Christian Assembly.\n\nTempatnya luas, banyak pilihan kursi buat duduk. Dibagi berberapa zona. Ada spot kursi dengan view pemandangan dari kaca, ada area sofa di tengah, area kerja dengan meja bar dan area duduk tribun di dekat pintu masuk. Colokan tersedia di berbagai sisi (pengecualian di area sofa di tengah ruang).\n\nSuasanannya yang tenang sangat enak sekali untuk kerja. Tempatnya bersih, dan interiornya menarik, terutama di dekat pintu masuk.  Menu minumannya juga enak dan sepadan dengan harga. Sedikit saran, untuk teman-teman yang mau kerja atau nugas disini dengan jangka waktu yang agak lama, jangan lupa bawa jaket kalo ga kuat dingin😭 soalnya disini dingiiin banget.\n\nOverall tempat ini sangat kurekomendasikan buat yang mau nugas/kerja dan butuh ketenangan."}, {"sample_id": "GS_010", "place_name": "Kedai Kopi Sedjalan", "rating": "5", "estimated_year": "2024", "review_text": "Tempat nyaman, ada WiFi, ambience bagus ke retro an, minuman dan makanan enak. Mie Bangladesh nya mantul, kalo minuman menurutku es vanila regal the best sih"}, {"sample_id": "GS_011", "place_name": "D'Coffee Cup - Ngagel", "rating": "2", "estimated_year": "2024", "review_text": "Makanannya lumayan sih, tapi sangat disayangkan pelayanan bad bgtt"}, {"sample_id": "GS_012", "place_name": "Kedai Nagata", "rating": "3", "estimated_year": "2026", "review_text": "stop kontaknya banyak yang mati, wc nya bau, menunya gak konsisten, khusus mba mba yang badannya kecil agak berisi rambutnya di semir pelayanannya sangat memuaskan"}, {"sample_id": "GS_013", "place_name": "SAS Cafe N Resto", "rating": "3", "estimated_year": "2024", "review_text": "Setiap ada tempat makan atau apapun yg udah ada ppn, tapi masih ada tukang parkir, bakal saya kasih rating 3. Mana 3rb parkirnya satt"}, {"sample_id": "GS_014", "place_name": "TETRA Coffee & Eatery - Surabaya", "rating": "3", "estimated_year": "2025", "review_text": "Lemon Iced Tea saya kurang cocok 🙏 …"}, {"sample_id": "GS_015", "place_name": "Kogu Space", "rating": "5", "estimated_year": "2026", "review_text": "Untuk pelayanannya baik, ramah, oke, tempat tidak terlalu berisik"}, {"sample_id": "GS_016", "place_name": "ILmora cafe", "rating": "5", "estimated_year": "2026", "review_text": "Tempat Cozy, cocok untuk nugas atau baca buku.\nTersedia buku yang bisa dibaca di cafenya.\nParkir terhitung luas di area cafe.\n\nMinuman terbilang enak sesuai harga, makanan baru ada pastry\n\n(16 Sep 26)"}, {"sample_id": "GS_017", "place_name": "Boncafe - Manyar Kertoarjo", "rating": "5", "estimated_year": "2024", "review_text": "Steak legendaris disurabaya"}, {"sample_id": "GS_018", "place_name": "Patdua Coffee & Eatery", "rating": "5", "estimated_year": "2025", "review_text": "recommended untuk menu makanannya, untuk ruangan dan kenyamanannya sangat memuaskan. Suasananya cocok untuk nugas"}, {"sample_id": "GS_019", "place_name": "Kopi Nako Daur Baur - Surabaya", "rating": "5", "estimated_year": "2026", "review_text": "Cafenya enakk buat nugas ada 2 area juga outdoor sama indoor"}, {"sample_id": "GS_020", "place_name": "Janji Jiwa Jilid 358 - Rungkut Madya", "rating": "5", "estimated_year": "2026", "review_text": "Pelayanan ramah & satset.."}, {"sample_id": "GS_021", "place_name": "Kopitagram - Tenggilis", "rating": "5", "estimated_year": "2024", "review_text": "Sebenernya tempatnya cozy tapi sayang kmrn dpt dibalkon dgn pemandangan  ranting kamboja krn datang pas weekend.agak kecewa sih krn jauh\" datang dari semarang😬,untuk kopinya sendiri enak sih …"}, {"sample_id": "GS_022", "place_name": "Kirei - Pucang Anom Timur", "rating": "3", "estimated_year": "2025", "review_text": "tempatnya enak bgt, makanannya masih oke. tp sorry ka pelayanan kasirnya kuranggg"}, {"sample_id": "GS_023", "place_name": "NUKCOFFEE", "rating": "5", "estimated_year": "2024", "review_text": "Parkiran cuma untuk beberap mobil saja, sedangkan motor di paling pinggir. Ada tukang parkir.\nTempatnya lumayan cozy. Ada indoor dan outdoor. Nyaman, dan bersih. …"}, {"sample_id": "GS_024", "place_name": "Kopi Kenangan - Ruko Mulyosari", "rating": "3", "estimated_year": "2025", "review_text": "Minuman, service dan atmosphere sebenernya okay aja. Not bad at all. Sayangnya pas pulang dari situ dihadang oleh preman yang tiba-tiba muncul berpakaian seperti tukang parkir. Padahal pas saya parkir di awal dia ga ada. Dia datang …"}, {"sample_id": "GS_025", "place_name": "Kuro Kuma Cafe", "rating": "5", "estimated_year": "2026", "review_text": "The ambience is everything!! Such a perfect place to study, WFC, read, or hangout. Their Matcha Yoda is so worth-trying. Kakak-kakaknya baik banget, diajarin juga cara minumnya dengan benar. Banyak colokan & wifi kenceng! Seneng deh ada cafe secozy ini deket rumah, def will comeback ⭐️⭐️⭐️⭐️⭐️"}, {"sample_id": "GS_026", "place_name": "ALECTA", "rating": "5", "estimated_year": "2025", "review_text": "kenyanggg bgt"}, {"sample_id": "GS_027", "place_name": "Excelso - SUB Sulawesi", "rating": "5", "estimated_year": "2024", "review_text": "AC sedikit panas"}, {"sample_id": "GS_028", "place_name": "Repubica resto dan cafe", "rating": "5", "estimated_year": "2024", "review_text": "Banyak pilihan makanan, masakan enak, pelayanan baik."}, {"sample_id": "GS_029", "place_name": "Kopi Kenangan - MERR Rungkut Surabaya (DT)", "rating": "1", "estimated_year": "2026", "review_text": "beli kopi beli makanan di kopken, niatnya makan ditempat sambil makan roti dari kopken + makan bapao bawaan dari luar mungkin ada ketentuan ga boleh bawa makanan dari luar tapi kan juga beli kopi dan makanan dari kopken tapi ditegur satpam …"}, {"sample_id": "GS_030", "place_name": "Soerabaja Cafe", "rating": "4", "estimated_year": "2024", "review_text": "Makanannya lumayan aja, sayangnya nasinya kurang begitu matang, mau pesen nasi goreng juga nggak ready. Suasana nyaman ada smoking roomnya."}, {"sample_id": "GS_031", "place_name": "Kedai Nagata", "rating": "5", "estimated_year": "2026", "review_text": "Suasana seru apalagi kalau bermain uno dkk, tempat ces hampir tidak ada karena sedikit, ada tempat cermin untuk foto foto dan tempatnya bagus, suasana tenang apalagi kalau ngedate disini"}, {"sample_id": "GS_032", "place_name": "Happynests cafe", "rating": "5", "estimated_year": "2026", "review_text": "Makanannya enakk ya menurutku yg ga terlalu suka asin ini. Gurih tp pass. Gak gitu berminyak utk gorengannya, menurutku jg bahan makanannya premium sih. Tempat mainannya oke banget 🫶🏻🫶🏻 …"}, {"sample_id": "GS_033", "place_name": "Cal•Do Cafe - Manyar Kerta Adi", "rating": "5", "estimated_year": "2026", "review_text": "Cafe nyaman, buat nugas nyaman pol comfyy, pelayanan  5/5 baguus dan ok bgt"}, {"sample_id": "GS_034", "place_name": "Kopi Kenangan - Ruko Mulyosari", "rating": "1", "estimated_year": "2026", "review_text": "ga nyediain makan berat tapi gabole pesen makan diluar, trus klo mau wfc gimana?😅 …"}, {"sample_id": "GS_035", "place_name": "Noia Coffee & Co", "rating": "5", "estimated_year": "2025", "review_text": "Tempatnya kecil tapi oke. Ada area smoking dan tidak. Kalau datang lagi, menunya kadang ada yang tidak lengkap. Ada mushollanya tapi kurang tau ada mukena atau tidak."}, {"sample_id": "GS_036", "place_name": "Sult Cafe & Eatery", "rating": "5", "estimated_year": "2023", "review_text": "Salah satu kafe terbaik yang bisa Anda kunjungi di Surabaya. Makanan enak, penyajian cantik, dan harganya sangat murah! Pelayanannya menyenangkan, para pekerja sangat ramah dan baik. Suasana rumahan, sangat cocok untuk berfoto."}, {"sample_id": "GS_037", "place_name": "Kogu Space", "rating": "5", "estimated_year": "2025", "review_text": "Tempatnya nugasable banget. Ruangannya luas, ada indoor dan outdoor. Yg outdoor tempatnya aesthetic sih, tapi ga kebayang kalo siang panasnya kaya apa 🤣 Yg di indoor, kayanya colokannya cuma di samping-samping. Jadi kalo duduk di bagian …"}, {"sample_id": "GS_038", "place_name": "Boncafe - Manyar Kertoarjo", "rating": "5", "estimated_year": "2025", "review_text": "enak, cuma waktu mau pesen 3x manggil waitress diiyain tapi ga dateng2 baru me 4x datang. mungkin lg rush hour sih"}, {"sample_id": "GS_039", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "2", "estimated_year": "2025", "review_text": "Makanan jam 3 belum ready Sama sekali😌 …"}, {"sample_id": "GS_040", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "1", "estimated_year": "2024", "review_text": "sangat mengecewakan, karena untuk menunggu pesanannya datang butuh waktu 1jam 40 menit, saya sadar bahwa tempat ini baru dan rame jadi saya inisiatif untuk pesan yg mudah dan cepat agar tdk terlalu menunggu lama, namun ternyata di luar …"}, {"sample_id": "GS_041", "place_name": "Kopi Kenangan - Raya Galaxy", "rating": "5", "estimated_year": "2026", "review_text": "barista ma kasirnya ramah-ramah poll, tempatnya bersih, nyaman!"}, {"sample_id": "GS_042", "place_name": "Starbucks - Gubeng", "rating": "5", "estimated_year": "2026", "review_text": "Parkiran lumayan luas\nSbux nya lumayan ramai karena jarak antar sbux pada jauh. …"}, {"sample_id": "GS_043", "place_name": "Kopi Dewa19 Merr Surabaya", "rating": "5", "estimated_year": "2026", "review_text": "Mantap cafe nya, cozy nyaman sekali"}, {"sample_id": "GS_044", "place_name": "Parigie Coffee & Pastry", "rating": "1", "estimated_year": "2026", "review_text": "First time kesini, mungkin karna orang kampung jadi gatau kalo nunggu makanan remot nya bunyi tapi mas nya ga ramah bgt wkwk padahal kesini karna nginep di hotel skysuites nya jadi tinggal turun ke bawah haha ga lagi2 deh mending nyari makan keluar atau gofood wkwk"}, {"sample_id": "GS_045", "place_name": "Avere Coffee & Eatery", "rating": "5", "estimated_year": "2025", "review_text": "mantapppp, enak banget buat skripsian. gak serame itu tapi tetap oke"}, {"sample_id": "GS_046", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "2", "estimated_year": "2024", "review_text": "mohon maaf sebelumnyaaa, makanan worth it, suasananyaa enak bgt nyamann bikin betah, tapi minusnya dikaryawannyaa, kasian bgt ownernya, ngegaji karyawan sebanyak itu tapi disisi lain banyak cust yang kurang puas dg pelayanannya, tapi ga …"}, {"sample_id": "GS_047", "place_name": "Ada Apa Dengan Kopi (AADK)", "rating": "5", "estimated_year": "2023", "review_text": "Nyaman dan luas"}, {"sample_id": "GS_048", "place_name": "Starbucks - Gubeng", "rating": "5", "estimated_year": "2023", "review_text": "Cocok untuk nongkrong"}, {"sample_id": "GS_049", "place_name": "Kepth COFFEE", "rating": "5", "estimated_year": "2025", "review_text": "cozy place, kopinya enak, harga juga affordable"}, {"sample_id": "GS_050", "place_name": "Excelso - Pakuwon City Mall", "rating": "5", "estimated_year": "2024", "review_text": "Selalu denganmu"}, {"sample_id": "GS_051", "place_name": "Magupa Coffee", "rating": "5", "estimated_year": "2025", "review_text": "Di coba aj"}, {"sample_id": "GS_052", "place_name": "Boncafe - Manyar Kertoarjo", "rating": "5", "estimated_year": "2025", "review_text": "Pelayanan ramah"}, {"sample_id": "GS_053", "place_name": "Eskopi Rungkut", "rating": "5", "estimated_year": "2025", "review_text": "enak buat nugas"}, {"sample_id": "GS_054", "place_name": "Ishio - Semampir", "rating": "5", "estimated_year": "2025", "review_text": "best bgt! apalagi first time kesini dijamin ngga nyesel, untuk coffee maupun non coffee nya jg legit! bagel cheese nya enak dan croissant nya strawberry juara aku sukaaaa🤓❤️ …"}, {"sample_id": "GS_055", "place_name": "Boncafe - Manyar Kertoarjo", "rating": "3", "estimated_year": "2024", "review_text": "Mau tanya... saya pertama kali ke BonCafe manyar...apakah memang penyajian Steaknya itu kondisi dingin??\nSetau saya biasanya steak diatas plate itu disajikan dalam keadaan panas."}, {"sample_id": "GS_056", "place_name": "Kopi Ruah", "rating": "5", "estimated_year": "2025", "review_text": "Hidden gem buat anak araya. Coffee shop enak, tempat nyaman, harga terjangkau, colokan melimpah 👍🏼✨ …"}, {"sample_id": "GS_057", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "4", "estimated_year": "2025", "review_text": "Minus banyak sekali nyamuknya klo menjelang malam, nyamuk besar2 dan sakit sekali klo menggigit, untuk kamar mandi mohon sering2 di cek, bau pesing karena air ada yg mati dan ada yg kurang kencang."}, {"sample_id": "GS_058", "place_name": "Demandailing Cafe & Eatery - MERR", "rating": "2", "estimated_year": "2025", "review_text": "Saya sebenarnya datang dengan niat menikmati suasana disini, tapi sedikit kecewa dengan pelayanan di bagian kasir. Saat tiba, keterangan di pintu masuk menyatakan bahwa sistemnya pesan dan langsung bayar di kasir. Namun ketika saya ke …"}, {"sample_id": "GS_059", "place_name": "KUNOKINI Cafe & Resto", "rating": "4", "estimated_year": "2026", "review_text": "suasana nyaman buat meeting\nmushola bersih dan nyaman\ntapi pas saya beli nasi goreng jawa nya keasinan banget🥺 …"}, {"sample_id": "GS_060", "place_name": "Eskopi Rungkut", "rating": "5", "estimated_year": "2025", "review_text": "Tempatnya nyaman buat wfc, toast dan kopi nya juga enak, worth to try! 🌻 …"}, {"sample_id": "GS_061", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "3", "estimated_year": "2026", "review_text": "Alhamdulillah aku pesan makanan yang tepat. Bejo dipikir2. Mille crepes coklat approve by aku sama anak. Enak sekali gak eneg. Untuk butter chicken nya 7/10 terlalu asin, soba kalo dikasi saos tomat/sambal di wadah berbeda gituu buat …"}, {"sample_id": "GS_062", "place_name": "ARAH Coffee MERR", "rating": "3", "estimated_year": "2026", "review_text": "Ambience dalam cafe nyaman, tapi minus parkirnya aja.. Tukang Parkir tidak mengarahkan dan tanpa karcis, waktu keluar langsung ketok harga, dengan gerombolan orang tanpa memakai atribut tukang parkir.. Itu resmi apa engga? Tolong ditindaklanjuti trims"}, {"sample_id": "GS_063", "place_name": "Avere Coffee & Eatery", "rating": "3", "estimated_year": "2024", "review_text": "Untuk minuman dan tempat oke\nTapi untuk makanan sangat tidak higienis\nPertama, lama …"}, {"sample_id": "GS_064", "place_name": "Rindu Kopi Senja - Nginden Semolo", "rating": "5", "estimated_year": "2026", "review_text": "Really love this place. Mulai dari ambience & hospitality nya good. Makanannya murah, enak & porsi banyak. Ga pernah skip \"chicken Mayo\" Klo kesana.\nTempatnya tenang, meski ada musik tapi ga terlalu kencang. Tempatnya bersih.\nKaryawannya ramah a.k.a ga judes, super helpful.\nMakanan yang pernah mu coba: nasi goreng (mnurutku ayamnya asin) , mie goreng, chicken Mayo, chicken salted egg, pisang goreng. TAPI PALING ENAK CHICKEN MAYO!"}, {"sample_id": "GS_065", "place_name": "Second Cup Coffee - Dharmahusada Indah Timur", "rating": "5", "estimated_year": "2024", "review_text": "teguk, teguk"}, {"sample_id": "GS_066", "place_name": "Teras Makan Hararu (Rice - Ramen - Snack - Coffee)", "rating": "5", "estimated_year": "2023", "review_text": "Makanannya enak banget untuk harga segitu. Purin dan ramen ny recommended banget.\nKekurangannya cuma di banyak nyamuk."}, {"sample_id": "GS_067", "place_name": "Repubica resto dan cafe", "rating": "4", "estimated_year": "2023", "review_text": "ya lumayan lah"}, {"sample_id": "GS_068", "place_name": "TENTWO Coffee", "rating": "2", "estimated_year": "2025", "review_text": "pelayanan super lama... padhal saya pesan dulu tapi didahulukan meja sebelah, katanya sesuai antrian? tapi saya pesan sudah sangat lama sebelum meja sebelah hadir dan pesan. katanya harus reservasi dulu, tapi saat saya chat di IG malah dibaca saja."}, {"sample_id": "GS_069", "place_name": "Cold 'N Brew - Gubeng", "rating": "3", "estimated_year": "2024", "review_text": "Kecewa banget sih kesini. Semacam gak vibing sama aku wkwk.\nPertama, antri di depan kasir lama. Mereka cuma punya 1 buku menu di counter cashier. Ga ada opsi barcode. Ya mana kepikiran sih cari menu di IG nya 😣 …"}, {"sample_id": "GS_070", "place_name": "Kopi Kenangan - Ruko Ngagel", "rating": "5", "estimated_year": "2025", "review_text": "kopinya mantap"}, {"sample_id": "GS_071", "place_name": "\" STK \" Sedulur Tunggal Kopi (STK KENJERAN)", "rating": "1", "estimated_year": "2025", "review_text": "wifinya ngelag bgt buat yutub aja  mutar terus, update aja wifinya jangan banyakin cabang"}, {"sample_id": "GS_072", "place_name": "ESKRIMO COFFEE & DINING PLACE", "rating": "2", "estimated_year": "2024", "review_text": "Enak buat nugas, tempat nyaman, tapi pelayanan sangat kurang dan membuat sebel.\n\n1. Pelayanan lama, saya datang saat tidak terlalu ramai. Tapi pesanan tidak …"}, {"sample_id": "GS_073", "place_name": "MIDNIGHTBAKER Dharmahusada", "rating": "5", "estimated_year": "2025", "review_text": "grilled cheese nya gada yg ngakahin deh 🤤🧀 …"}, {"sample_id": "GS_074", "place_name": "Teras Makan Hararu (Rice - Ramen - Snack - Coffee)", "rating": "5", "estimated_year": "2024", "review_text": "Topppp harga standar"}, {"sample_id": "GS_075", "place_name": "\" STK \" Sedulur Tungal Kopi Tambaksari", "rating": "5", "estimated_year": "2024", "review_text": "Salah satu warkop terbaik dengan cabang dimana2 di surabaya\nWifi super cepat, tempat duduk yang banyak serta pelayanan yang cepat\nDari segi harga sangat kompetitif dengan giras lainnya, sangat rekomendasi untuk cangkruk sejenak di kala suntuk"}, {"sample_id": "GS_076", "place_name": "NESC COFFEE", "rating": "5", "estimated_year": "2026", "review_text": "Suasan nyaman buat nongkrong dan nugas harga juga worth it"}, {"sample_id": "GS_077", "place_name": "Kopi Nako Daur Baur - Surabaya", "rating": "5", "estimated_year": "2026", "review_text": "Indoornya enak dingin,tempatnya jg nyaman buat kumpul2 sama temen👍🏻 …"}, {"sample_id": "GS_078", "place_name": "Eicy Cafe", "rating": "5", "estimated_year": "2025", "review_text": "nyaman poll nongkrongnya dan bisa banget buat nugas"}, {"sample_id": "GS_079", "place_name": "Kayl Coffee", "rating": "1", "estimated_year": "2026", "review_text": "idk about the menu minuman gw blm dateng dan ini first time kesini. Jujur begitu dtg lgsg dibikin badmood dan pengen minggat karena gw datang di jam 6 sore, gw mewajarkan misalkan ada cafe yang ngasi waktu istirahat apalagi kalo muslim kan emang sholat dulu, cuma gw jd kesel karena pegawainya ternyata ada 4-5 orang DAN MEREKA MILIH UNTUK NINGGALIN KASIR INDOOR DAN MAKAN BARENG BARENG DI KASIR OUTDOOR (jarak antara kasir indoor dan outdoor itu jauh dan ga noticeable karena di kasir indoor gaada pesan atau apapun misal tulisan 'sedang istirahat' or things) kalopun kalian mau makan dan sholat kan bisa gantian since you guys lots in number. Selain itu, service mereka bener bener JUDES! jawabannya flat dan berkali-kali nekanin 'pegawai kami lagi makan' jadi makin bikin emosi dan naik pitam. Service 0/10 super duper mega really bad!! tolong berbenah dan dievaluasi lagi pegawainya."}, {"sample_id": "GS_080", "place_name": "Kedai Ori San Antonio", "rating": "4", "estimated_year": "2023", "review_text": "Atas"}, {"sample_id": "GS_081", "place_name": "Kopitagram - Tenggilis", "rating": "1", "estimated_year": "2026", "review_text": "Tidak direkomendasikan, wifi-nya sangat buruk, sinyalnya sangat lambat. Butuh lebih dari 1 menit untuk membuka Google."}, {"sample_id": "GS_082", "place_name": "Kepth COFFEE", "rating": "1", "estimated_year": "2026", "review_text": "Tempatnya bagus, tapi astaga, para barista itu dingin banget. Ayolah, kalian mau jual apa sih? 😭 …"}, {"sample_id": "GS_083", "place_name": "Cold 'N Brew - Gubeng", "rating": "5", "estimated_year": "2025", "review_text": "Kopinya enak. Suasana enak, tapi agak rame pada hari libur atau malam libur, jika ingin tempat ngobrol yang tenang, mungkin bisa diperhatikan waktu berkunjungnya. Overall.. good 🤎 …"}, {"sample_id": "GS_084", "place_name": "MOOGS Coffee", "rating": "4", "estimated_year": "2025", "review_text": "bagus bgt ambience nya tapi nggk utk service nya, org blm slesai makan buru” bgt clean up dn itu mereka lakuin semua rata ke meja seblh. pdl posisi cafe ga rame dn sprti ga kekurangan alat makan tapi dikit” clean up, ironi sprti mo ngusir bgt. sorry to say cafe ok ngga utk servicenya poor"}, {"sample_id": "GS_085", "place_name": "Kedai Ampyang Rungkut", "rating": "5", "estimated_year": "2026", "review_text": "Kebetulan lewat disini dan jam makan malam jadi nyoba kedai ampyang ini\nPada saat itu kedai lumayan sepi duduk di daerah indoor\nTempatnya nyaman bersih dan desain yang oke …"}, {"sample_id": "GS_086", "place_name": "Asana Roastery", "rating": "5", "estimated_year": "2026", "review_text": "Salah satu roastery lama di Sby. Kopinya enak, konsisten. Berbagai varian menu kopi mulai kopi2 susu, montblanc, orange americano, semua enak. Sayangnya smokig areanya hanya di outdoor jadi kalau siang panas."}, {"sample_id": "GS_087", "place_name": "Janji Jiwa Jilid 358 - Rungkut Madya", "rating": "1", "estimated_year": "2025", "review_text": "Jukirnya gk ramah, sewot pas minta uang parkir pake ngancem lagi"}, {"sample_id": "GS_088", "place_name": "ARAH Coffee MERR", "rating": "2", "estimated_year": "2026", "review_text": "kalau aku cukup sekali.. sorry\npenataan meja gak rapi, kasir lama bgt, untuk butterscotch nya kurang terasa. matcha nya juga kurang. …"}, {"sample_id": "GS_089", "place_name": "D'Coffee Cup - Ngagel", "rating": "3", "estimated_year": "2024", "review_text": "Tempatnya nyaman, makanan minuman oke, harganya juga bersahabat. Tapi musiknya gak bangett. Terlalu kencang dan yg diputar musik club kurang cocok sama suasana cafenya dan bikin nugas kurang nyaman"}, {"sample_id": "GS_090", "place_name": "Teras Makan Hararu (Rice - Ramen - Snack - Coffee)", "rating": "5", "estimated_year": "2023", "review_text": "Tempatnya luas, sakana ramen dan gyoza enak, tapi yg curry ramennya rada keasinan. Over all worth it sih"}, {"sample_id": "GS_091", "place_name": "Starbucks - Gubeng", "rating": "5", "estimated_year": "2025", "review_text": "Kopi nya mantab"}, {"sample_id": "GS_092", "place_name": "STARBUCKS - MERR", "rating": "3", "estimated_year": "2023", "review_text": "Tidak ramah jika membawa keluarga, perlu sofa panjang."}, {"sample_id": "GS_093", "place_name": "Libreria Eatery", "rating": "5", "estimated_year": "2026", "review_text": "Makanannya enak dan porsinya banyak. Lumayan banyak buku klasik. Asiknya, cafenya nyambung dengan toko buku uranus yang juga comfort banget"}, {"sample_id": "GS_094", "place_name": "Fourspace Coffee", "rating": "5", "estimated_year": "2025", "review_text": "Punya ruangan smoking ber AC, nyaman banget tempat nya, kopinya juga mantap banget. Tempat nongkrong paling cozy n favorite....."}, {"sample_id": "GS_095", "place_name": "Second Cup Coffee - Dharmahusada Indah Timur", "rating": "5", "estimated_year": "2024", "review_text": "enaaaakkkk bangeeeettttt"}, {"sample_id": "GS_096", "place_name": "Aucafe Specialty Coffee - Manyar Kertoarjo 3", "rating": "4", "estimated_year": "2024", "review_text": "Matchanya oke, tempatnya vibes jepang."}, {"sample_id": "GS_097", "place_name": "ARAH Coffee Kertajaya", "rating": "1", "estimated_year": "2026", "review_text": "Untuk tempat cozy dan kopi rasanya enakk kak. TAPIII tukang parkirnya ga sukaa bgt. Misal ya kaya penuh terus saya mau ngecek dulu terus ga jadi ya tetep bayar parkir. Padahal kalau di cafe lain itu boleh kok ngecek tempat dulu, kalau penuh …"}, {"sample_id": "GS_098", "place_name": "Titik Koma Grand Eastern", "rating": "5", "estimated_year": "2026", "review_text": "Pelayanan terbaikkkk poll, semalem pesen ice latte no sugar 1, pas udah jadi & udh saya minum dikit tiba-tiba disamperin mas nya, dia bilang kalau ternyata ice lattenya kurang shotnya, akhirnya ditambahin shotnya + dikasih free 1 ice latte lagi sebagai permintaan maaf, padahal saya ga komplain samsek + ngerasa fine2 aja sama kopinya, josjisss makasih mas 🙌🏻 tempatnya juga nyaman poll indoornya adem, danaunya enak kalau sore-malam"}, {"sample_id": "GS_099", "place_name": "Kogu Space", "rating": "2", "estimated_year": "2025", "review_text": "dari luar okee toko kue di dpan juga lucu dan enak\" apalagi cake nyaa, untuk menu hargaa layaknya cafe sih😄, kids friendly jugaa untuk anak\" karna kmrin anak saya main sm karyawannya betah disana, tpi kmrin mba\" yg kacamataan ntah itu kasir …"}, {"sample_id": "GS_100", "place_name": "Kopi Kenangan - Ruko Mulyosari", "rating": "3", "estimated_year": "2024", "review_text": "Tempatnya agak gelap dan tidak nyaman. Tempat parkir sangat terbatas."}, {"sample_id": "GS_101", "place_name": "Cold 'N Brew - Gubeng", "rating": "1", "estimated_year": "2025", "review_text": "Sayangnya belum ramah ibu hamil. Saya dtg sendiri kesana karna nunggu jemputan sepulang kantor. perut udah gede 8bulan. Minta tolong masnya untuk makan dan minum dapat diantar ke meja apakah bisa. Tp masnya menolak karna SOPnya self service. Baiklaah. Kalau layanannya dapat diupgrade akan lebih bagus."}, {"sample_id": "GS_102", "place_name": "Kopitagram - Tenggilis", "rating": "5", "estimated_year": "2024", "review_text": "Rasa makanannya sesuai dengan selera saya. Sayangnya, esnya belum siap disajikan, butuh waktu untuk diproses dari bahan mentah oleh mesin, dan tidak ada yang memberitahu saya tentang hal itu ketika saya memesannya."}, {"sample_id": "GS_103", "place_name": "Kayl Coffee", "rating": "4", "estimated_year": "2025", "review_text": "Sangat nyaman untuk tempat nugas karena ada area indoor dan outdoornya, bisa sampai malam juga. Tapi mungkin untuk fasilitas wifi bisa dibenahi lagii. Overall good dan recommended"}, {"sample_id": "GS_104", "place_name": "Fourspace Coffee", "rating": "5", "estimated_year": "2025", "review_text": "Makanan nashville chicken nyaa manteeppp bangeeetttt, pelayanannya josss. Rill kalo ke Surabayaa harus mampir sini, worth it bangetttt!!!!!!"}, {"sample_id": "GS_105", "place_name": "Djournal Coffee Galaxy Mall 3", "rating": "5", "estimated_year": "2026", "review_text": "comfy placeee buaat nugass & all menu enak semuaa!!"}, {"sample_id": "GS_106", "place_name": "Fore Coffee - Mulyosari, Surabaya", "rating": "1", "estimated_year": "2026", "review_text": "5 karyawan cowo fore ( karna ada 1 pake lanyard fore dan selesai makan mereka balik ke fore ) yang hari ini makan di MCD Central Park 0 etika banget\nmeja yang jelas² di tempati orang tapi di tinggal pesen, malah di taruhin nampan isinya sisa makanan padahal tempat sampah gak jauh"}, {"sample_id": "GS_107", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "1", "estimated_year": "2025", "review_text": "Disini gw simpulkan dr temen2 yg kasih rating 1 itu masalah nya adalah \"PELAYANAN YANG BURUK\"... Kafe ini emang besar coz menang investor tp keadaan lapangan lah yg menentukan"}, {"sample_id": "GS_108", "place_name": "SAMUDERA KOPI", "rating": "5", "estimated_year": "2026", "review_text": "Lemot skg wifinya"}, {"sample_id": "GS_109", "place_name": "deLuna coffee & eatery", "rating": "3", "estimated_year": "2024", "review_text": "Dari luarnya sih kelihatan kalau cafe ini nggak bakal semurah itu. Tapi berhubung lokasinya deket kampus, aku masih optimis harganya affordable. Eh ternyata, beneran mahal buat kantong mahasiswa 😅 Aku makan waffle & minum susu madu jahet. …"}, {"sample_id": "GS_110", "place_name": "Djournal Coffee Galaxy Mall 3", "rating": "5", "estimated_year": "2025", "review_text": "tempat nya nyaman, pelayannya ramah, cocok untuk WFC ataupun nongkrong👍 …"}, {"sample_id": "GS_111", "place_name": "Kopi Ruah", "rating": "5", "estimated_year": "2025", "review_text": "Tempat di daerah perumahan bumi galaxy daerah ruko paling ujung. Tempat nyaman pelayanan juga ramah. Rasa kopinya enak². Cocok untuk nyantai sambil nugas, tersedia colokan dan free wifi. Jual beberapa kue² juga"}, {"sample_id": "GS_112", "place_name": "\" STK \" Sedulur Tunggal Kopi (STK SETRO)", "rating": "3", "estimated_year": "2024", "review_text": "baca komen para netizen..\nsudah mewakili 🤭 …"}, {"sample_id": "GS_113", "place_name": "Kompak Coffee", "rating": "5", "estimated_year": "2024", "review_text": "Sangat ramah, dan cafenya nyaman. cocok untuk kerja kelompok. para mahasiswa ubaya inii recommend bangett"}, {"sample_id": "GS_114", "place_name": "\" STK \" Sedulur Tunggal Kopi (STK KRAMPUNG)", "rating": "2", "estimated_year": "2023", "review_text": "Kopi lumayan enak tapi tempat kurang nyaman utk ngobrol santai karena vlolume musik yg sangat keras mirip orang hajatan berisik, kalau ngobrol jadi mirip orang bersitegang dgn lawan ngobrolnya"}, {"sample_id": "GS_115", "place_name": "Kedai Kipas 58", "rating": "2", "estimated_year": "2025", "review_text": "Nasgor ikan asinnya asli gak enak, gak rata masaknya dan gak kerasa ikan asinnya. Telor ceplok nya juga dingin entah sudah berapa lama digorengnya. Makan nasgor cuma seperempat piring sudah gak minat habisin lagi."}, {"sample_id": "GS_116", "place_name": "Fore Coffee - Merr, Surabaya", "rating": "5", "estimated_year": "2025", "review_text": "Salah satu outlet Fore favorit karena tempatnya cukup luas, nyaman buat ngobrol atau wfc. Parkirannya aja yang mungkin agak sempit."}, {"sample_id": "GS_117", "place_name": "Patdua Coffee & Eatery", "rating": "5", "estimated_year": "2025", "review_text": "keren, tempat tenang, cocok untuk kerja santai yang WFA"}, {"sample_id": "GS_118", "place_name": "Kedai Ampyang Rungkut", "rating": "5", "estimated_year": "2026", "review_text": "Makanannya enak dan tempatnya nyaman serta sejuk."}, {"sample_id": "GS_119", "place_name": "Cal•Do Cafe - Manyar Kerta Adi", "rating": "5", "estimated_year": "2026", "review_text": "Tempat cozy, instagramable, cocok buat ngopi + nugas. Makanan enak, wajib coba nasi goreng seafood😋 Recommended! Makanan: 5 | Layanan: 5 | Suasana: 5 …"}, {"sample_id": "GS_120", "place_name": "Djournal Coffee Galaxy Mall 3", "rating": "5", "estimated_year": "2026", "review_text": "nyaman untuk kerja"}, {"sample_id": "GS_121", "place_name": "Samata House", "rating": "5", "estimated_year": "2026", "review_text": "kafe yang bagus"}, {"sample_id": "GS_122", "place_name": "Eskopi Rungkut", "rating": "5", "estimated_year": "2026", "review_text": "Cukup sepi tapi kopinha enak, internet kencang, cozy buat kerja, nugas dan scrolling aja sambil nikmatin kopi latte atau kopi jawaranya"}, {"sample_id": "GS_123", "place_name": "TOMORO COFFEE - TAMBAKSARI", "rating": "1", "estimated_year": "2025", "review_text": "beli americano rasanya kaya karet ban, entah emang karakter biji kopinya atau baristanya ga kalibrasi. fasilitas kurang proper. meja outdoor mostly miring, wifi gjls, soud music tersendat sendat (mengganggu)."}, {"sample_id": "GS_124", "place_name": "Deja-Vu", "rating": "5", "estimated_year": "2023", "review_text": "Wifi cepat"}, {"sample_id": "GS_125", "place_name": "Moengkopi JiwARTspace", "rating": "5", "estimated_year": "2024", "review_text": "Lokasi tempatnya terpencil, tapi tempatnya nyaman, suasana santuy, enak buat chill ngopi bareng temen atau buat kerja. Kopinya pas, tidak terlalu strong, tapi juga tidak terlalu manis. Makanan semua yang kita pesan enak semua, tidak ada …"}, {"sample_id": "GS_126", "place_name": "Cold 'N Brew - Gubeng", "rating": "5", "estimated_year": "2026", "review_text": "salah satu cafe langganan aku kalo mau wfc  HAHAHAHA semua menunya enak dari kopi sampe pastrynyaaa, tempatnya juga cozy bangett aslii, ada indoor outdoor dan smoking area, dan plus pointnya nyaman karna pake sofaa, tapi ada kursi yang …"}, {"sample_id": "GS_127", "place_name": "\" STK \" Sedulur Tunggal Kopi (STK TENGGILISGEDE)", "rating": "5", "estimated_year": "2025", "review_text": "Langganan"}, {"sample_id": "GS_128", "place_name": "Kedai ORI Manyar", "rating": "3", "estimated_year": "2024", "review_text": "tempat dengan suasana tenang untuk bertemu handaitaulan. sayang pelayanan nya masih belum bagus."}, {"sample_id": "GS_129", "place_name": "TENTWO Coffee", "rating": "5", "estimated_year": "2025", "review_text": "Kafenya nyaman dibuat wfc/nugas, nyaman dan ga berisik.\nkalau makanan wajib cobain pizza nya!!"}, {"sample_id": "GS_130", "place_name": "Kawan Seduh Coffee", "rating": "5", "estimated_year": "2026", "review_text": "Tempat nya nyaman,cocok buat nugas kerjaan/sekolah"}, {"sample_id": "GS_131", "place_name": "Cal•Do Cafe - Tenggilis Mejoyo", "rating": "5", "estimated_year": "2026", "review_text": "makanan + minumannya ena tempat ok dingin nyaman + ada mushola wow"}, {"sample_id": "GS_132", "place_name": "Soerabaja Cafe", "rating": "3", "estimated_year": "2023", "review_text": "Lumayan mahal, nasinya kurang lembut tapi porsinya memang oke. Mungkin akan lebih murah klo pesan 1 lauk dan 2 nasi kalau berdua.  Ada ppn dan biaya service. Ada colokan didalam lumayan klo perlu ngecharge tp butuh privasi."}, {"sample_id": "GS_133", "place_name": "MOOGS Coffee", "rating": "1", "estimated_year": "2025", "review_text": "Saya sering datang ke sini, dan saya selalu memesan sofa dengan biaya minimal 300 ribu, tetapi kali ini saya kecewa karena harus membayar 500 ribu saat memesan lewat ponsel, terima kasih Mogs 🙏🏻 …"}, {"sample_id": "GS_134", "place_name": "Fourspace Coffee", "rating": "5", "estimated_year": "2025", "review_text": "tempatnya cozy dan selalu jadi langganan buat ngerjain tugas"}, {"sample_id": "GS_135", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "1", "estimated_year": "2026", "review_text": "Management jelek. Service ancur. Mending gausah ke sini kalo ga mau menguji kesabaran."}, {"sample_id": "GS_136", "place_name": "Mbahe Cafe", "rating": "1", "estimated_year": "2023", "review_text": "1. Wifi e lemott poll + mungkin wifi e 1 miliar byr 100.000 rb🤣🥵\n2. Cappuccino mahal dan pahit\n3. Kopi hitam pahit... Kurasa bukan karena rasanya🤣🤮\n4. Nyamuk banyak sekali 🦟🦟🦟🦟 …"}, {"sample_id": "GS_137", "place_name": "D'Coffee Cup - Gunung Anyar", "rating": "4", "estimated_year": "2025", "review_text": "kesini buat nugas pas banget dateng waktu hujan jadi di outdor nya sepi dan di dalem lumayan rame …"}, {"sample_id": "GS_138", "place_name": "BnD Cafe", "rating": "1", "estimated_year": "2026", "review_text": "Mengecewakan"}, {"sample_id": "GS_139", "place_name": "Sun Sun Kedai Makan dan Kopi", "rating": "5", "estimated_year": "2026", "review_text": "mantap"}, {"sample_id": "GS_140", "place_name": "TETRA Coffee & Eatery - Surabaya", "rating": "1", "estimated_year": "2026", "review_text": "Saya baru pertama kali ke Tetra coffe yang ada disurabaya.\nDi sini saya ingin memberikan masukan untuk uniform staff bisa lebih rapih dan sopan …"}, {"sample_id": "GS_141", "place_name": "EYALA - Rungkut", "rating": "5", "estimated_year": "2026", "review_text": "Tempatnya cozy banget, asik untuk nongkrong"}, {"sample_id": "GS_142", "place_name": "Cal•Do Cafe - Dharmahusada", "rating": "5", "estimated_year": "2026", "review_text": "Tempat nya cozy, adem, wifi lancar, makanan harga masih worth it"}, {"sample_id": "GS_143", "place_name": "Boncafe - Manyar Kertoarjo", "rating": "3", "estimated_year": "2026", "review_text": "Sering diajak makan ke boncafe ini, sebenarnya dari segi rasa termasuk biasa saja dibandingkan dengan steak lain banyak yg lebih enak. Tapi memang disini terkenal sebagai salah satu makanan ikon surabaya. Steaknya agak keras karena tidak …"}, {"sample_id": "GS_144", "place_name": "Bicopis - Brilliant Coklat Kopi Indonesia", "rating": "4", "estimated_year": "2024", "review_text": "Parkirnya luas, menunya lumayan banyak dan terjangkau untuk kantong mahasiswa. Untuk minuman standart, nasi gorengnya juga lumayan tapi gak terlalu spesial. Live musicnya mantap."}, {"sample_id": "GS_145", "place_name": "Asana Roastery", "rating": "5", "estimated_year": "2024", "review_text": "Kalau ke arah Surabaya timur jangan lupa mampir kesini. tempatnya nyaman, lokasinya strategis, banyak kampus, banyak tempat makan. Kualitas rasa minuman ga berubah dari 2020 sejak pertama datang. Bertahan lebih dari 4 tahun tidaklah mudah. Battle proven"}, {"sample_id": "GS_146", "place_name": "Ishio - Semampir", "rating": "5", "estimated_year": "2025", "review_text": "Minimalis tapi cozy bgt. Interior ala2 Jepang. Pastry enak, minuman enakk. Bakal kesini lagi siih"}, {"sample_id": "GS_147", "place_name": "Dee Aksara - Pandugo", "rating": "5", "estimated_year": "2026", "review_text": "bagus"}, {"sample_id": "GS_148", "place_name": "Titik Koma Grand Eastern", "rating": "5", "estimated_year": "2026", "review_text": "Bagus poll, dari pelayanan barista sampai pemandangannya oke banget, rekomen dateng siang sambil nunggu sunset di dalem biar ga antri waktu beli minum"}, {"sample_id": "GS_149", "place_name": "\" STK \" Sedulur Tunggal Kopi (STK SEMOLOWARU)", "rating": "5", "estimated_year": "2024", "review_text": "Atas"}, {"sample_id": "GS_150", "place_name": "Djournal Coffee Galaxy Mall 3", "rating": "5", "estimated_year": "2026", "review_text": "Sangat menyenangkan"}];
+
+    const ASPECTS = [
+      { key: "workspace", title: "1. Workspace", hint: "WiFi, sinyal, colokan, cocok buat WFC / kerja / nugas / laptop" },
+      { key: "comfort", title: "2. Comfort", hint: "Nyaman, cozy, adem/panas, AC, tenang/berisik, ramai sesak, luas/sempit, bersih" },
+      { key: "affordability", title: "3. Harga (Affordability)", hint: "Harga, murah/mahal, terjangkau, ramah di kantong, worth it" },
+      { key: "menu_service", title: "4. Menu & Pelayanan", hint: "Rasa kopi/makanan/minuman, menu, pelayanan/barista/kasir ramah atau lama" },
+      { key: "facilities_access", title: "5. Fasilitas & Akses", hint: "Parkir/jukir, lokasi strategis, toilet/WC, mushola, meja, kursi, sofa, smoking area" }
+    ];
+
+    const VALUES = [
+      { code: "", label: "Tidak Dibahas" },
+      { code: "P", label: "P (+)" },
+      { code: "N", label: "N (-)" },
+      { code: "0", label: "0 (Netral)" }
+    ];
+
+    const PROFILES_KEY = "wfc_gold150_profiles_v1";
+    const DATA_KEY_PREFIX = "wfc_gold150_data_v1::";
+    const MEMORY_FALLBACK = {};
+
+    function safeGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(MEMORY_FALLBACK, key) ? MEMORY_FALLBACK[key] : null;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        MEMORY_FALLBACK[key] = val;
+      }
+    }
+
+    function safeRemove(key) {
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {
+        delete MEMORY_FALLBACK[key];
+      }
+    }
+
+    function slugify(name) {
+      const cleaned = String(name || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+      return cleaned || "annotator";
+    }
+
+    let profiles = [
+      { slug: "annotator2", label: "Annotator 2" },
+      { slug: "penilai", label: "Penilai" }
+    ];
+
+    try {
+      const savedProfiles = safeGet(PROFILES_KEY);
+      if (savedProfiles) {
+        const parsed = JSON.parse(savedProfiles);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          profiles = parsed;
+        }
+      }
+    } catch (e) {}
+
+    let activeSlug = safeGet("wfc_gold150_active_slug_v1") || profiles[0].slug;
+    if (!profiles.some(p => p.slug === activeSlug)) {
+      activeSlug = profiles[0].slug;
+    }
+
+    let labelsMap = {};
+    let currentFilter = "all";
+    let currentSampleId = SAMPLES[0].sample_id;
+
+    function loadLabelsFor(slug) {
+      labelsMap = {};
+      try {
+        const raw = safeGet(DATA_KEY_PREFIX + slug);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            labelsMap = parsed;
+          }
+        }
+      } catch (e) {
+        labelsMap = {};
+      }
+    }
+
+    function saveLabels() {
+      safeSet(DATA_KEY_PREFIX + activeSlug, JSON.stringify(labelsMap));
+    }
+
+    function getRecord(sampleId) {
+      if (!labelsMap[sampleId]) {
+        return {
+          workspace: "",
+          comfort: "",
+          affordability: "",
+          menu_service: "",
+          facilities_access: "",
+          catatan: "",
+          reviewed: false
+        };
+      }
+      return labelsMap[sampleId];
+    }
+
+    function setRecordField(sampleId, field, value, markReviewed) {
+      const cur = getRecord(sampleId);
+      const next = Object.assign({}, cur, { [field]: value });
+      if (markReviewed) {
+        next.reviewed = true;
+      }
+      labelsMap[sampleId] = next;
+      saveLabels();
+    }
+
+    function getFilteredSamples() {
+      if (currentFilter === "todo") {
+        return SAMPLES.filter(s => !getRecord(s.sample_id).reviewed);
+      }
+      if (currentFilter === "done") {
+        return SAMPLES.filter(s => getRecord(s.sample_id).reviewed);
+      }
+      return SAMPLES;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("statusToast");
+      el.textContent = msg;
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => { el.textContent = ""; }, 2600);
+    }
+
+    function renderAnnotatorSelect() {
+      const sel = document.getElementById("annotatorSelect");
+      sel.innerHTML = "";
+      profiles.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.slug;
+        opt.textContent = p.label;
+        if (p.slug === activeSlug) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      const activeObj = profiles.find(p => p.slug === activeSlug) || profiles[0];
+      document.getElementById("annotatorSlugLabel").textContent = "(File ekspor: gold_sample_150_" + activeObj.slug + ".csv)";
+    }
+
+    function renderProgressAndJump() {
+      const doneCount = SAMPLES.filter(s => getRecord(s.sample_id).reviewed).length;
+      const pct = Math.round((doneCount / SAMPLES.length) * 100);
+      document.getElementById("progressText").textContent = doneCount + " / " + SAMPLES.length + " diperiksa (" + pct + "%)";
+      document.getElementById("progressBarFill").style.width = pct + "%";
+
+      document.querySelectorAll(".pill-tab").forEach(btn => {
+        const f = btn.getAttribute("data-filter");
+        btn.classList.toggle("active", f === currentFilter);
+        if (f === "todo") btn.textContent = "Belum (" + (SAMPLES.length - doneCount) + ")";
+        if (f === "done") btn.textContent = "Sudah (" + doneCount + ")";
+      });
+
+      const list = getFilteredSamples();
+      const jump = document.getElementById("jumpSelect");
+      jump.innerHTML = "";
+      if (list.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Kosong";
+        jump.appendChild(opt);
+        return;
+      }
+      if (!list.some(s => s.sample_id === currentSampleId)) {
+        currentSampleId = list[0].sample_id;
+      }
+      list.forEach(s => {
+        const rec = getRecord(s.sample_id);
+        const opt = document.createElement("option");
+        opt.value = s.sample_id;
+        opt.textContent = (rec.reviewed ? "[OK] " : "[ ] ") + s.sample_id + " - " + s.place_name.slice(0, 26);
+        if (s.sample_id === currentSampleId) opt.selected = true;
+        jump.appendChild(opt);
+      });
+    }
+
+    function renderCurrentCard() {
+      renderProgressAndJump();
+      const list = getFilteredSamples();
+      const mainCard = document.getElementById("mainCard");
+      if (list.length === 0) {
+        document.getElementById("badgeSampleId").textContent = "-";
+        document.getElementById("placeNameLabel").textContent = "Tidak ada ulasan di filter ini.";
+        document.getElementById("reviewTextLabel").textContent = "Ganti filter ke 'Semua (150)' di atas.";
+        document.getElementById("aspectList").innerHTML = "";
+        document.getElementById("prevBtn").disabled = true;
+        document.getElementById("saveNextBtn").disabled = true;
+        return;
+      }
+
+      document.getElementById("prevBtn").disabled = false;
+      document.getElementById("saveNextBtn").disabled = false;
+
+      const idxInList = Math.max(0, list.findIndex(s => s.sample_id === currentSampleId));
+      const item = list[idxInList];
+      currentSampleId = item.sample_id;
+      const rec = getRecord(item.sample_id);
+
+      document.getElementById("badgeSampleId").textContent = item.sample_id;
+      document.getElementById("badgeRating").textContent = item.rating + "*";
+      document.getElementById("badgeYear").textContent = item.estimated_year;
+      const badgeStatus = document.getElementById("badgeStatus");
+      badgeStatus.textContent = rec.reviewed ? "Sudah Diperiksa" : "Belum Diperiksa";
+      badgeStatus.className = "badge " + (rec.reviewed ? "badge-done" : "badge-todo");
+
+      document.getElementById("positionLabel").textContent = "Tampilan " + (idxInList + 1) + " dari " + list.length;
+      document.getElementById("placeNameLabel").textContent = item.place_name;
+      document.getElementById("reviewTextLabel").textContent = item.review_text;
+
+      const aspWrap = document.getElementById("aspectList");
+      aspWrap.innerHTML = "";
+      ASPECTS.forEach(asp => {
+        const row = document.createElement("div");
+        row.className = "aspect-row";
+
+        const info = document.createElement("div");
+        info.className = "aspect-info";
+        const t = document.createElement("div");
+        t.className = "aspect-title";
+        t.textContent = asp.title;
+        const h = document.createElement("div");
+        h.className = "aspect-hint";
+        h.textContent = asp.hint;
+        info.appendChild(t);
+        info.appendChild(h);
+
+        const group = document.createElement("div");
+        group.className = "choice-group";
+        const curVal = rec[asp.key] || "";
+        VALUES.forEach(v => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = v.label;
+          if (curVal === v.code) {
+            btn.classList.add(v.code === "" ? "sel-none" : "sel-" + v.code);
+          }
+          btn.addEventListener("click", () => {
+            setRecordField(item.sample_id, asp.key, v.code, true);
+            renderCurrentCard();
+          });
+          group.appendChild(btn);
+        });
+
+        row.appendChild(info);
+        row.appendChild(group);
+        aspWrap.appendChild(row);
+      });
+
+      const notesEl = document.getElementById("notesInput");
+      notesEl.value = rec.catatan || "";
+      notesEl.oninput = () => {
+        setRecordField(item.sample_id, "catatan", notesEl.value, false);
+      };
+
+      document.getElementById("prevBtn").disabled = idxInList === 0;
+      const saveBtn = document.getElementById("saveNextBtn");
+      saveBtn.textContent = idxInList >= list.length - 1 ? "Simpan Item Ini" : "Simpan & Lanjut ->";
+    }
+
+    function moveRelative(delta) {
+      const list = getFilteredSamples();
+      if (list.length === 0) return;
+      const idx = list.findIndex(s => s.sample_id === currentSampleId);
+      const nextIdx = Math.max(0, Math.min(list.length - 1, idx + delta));
+      currentSampleId = list[nextIdx].sample_id;
+      renderCurrentCard();
+    }
+
+    function saveCurrentAndNext() {
+      const list = getFilteredSamples();
+      if (list.length === 0) return;
+      const idx = list.findIndex(s => s.sample_id === currentSampleId);
+      const curId = list[idx].sample_id;
+      const curRec = getRecord(curId);
+      curRec.reviewed = true;
+      curRec.catatan = document.getElementById("notesInput").value || "";
+      labelsMap[curId] = curRec;
+      saveLabels();
+      showToast("Tersimpan (" + curId + ")");
+
+      // Advance cleanly even when filter='todo' removes curId from filtered list
+      if (currentFilter === "todo") {
+        const nextList = getFilteredSamples();
+        if (nextList.length > 0) {
+          currentSampleId = nextList[Math.min(idx, nextList.length - 1)].sample_id;
+        }
+      } else if (idx < list.length - 1) {
+        currentSampleId = list[idx + 1].sample_id;
+      }
+      renderCurrentCard();
+    }
+
+    function csvEscape(val) {
+      const s = String(val == null ? "" : val);
+      if (/[",\r\n]/.test(s)) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function downloadCsv() {
+      const headers = [
+        "sample_id", "place_name", "rating", "estimated_year", "review_text",
+        "workspace", "comfort", "affordability", "menu_service", "facilities_access",
+        "catatan", "annotator"
+      ];
+      const lines = [headers.join(",")];
+      SAMPLES.forEach(s => {
+        const r = getRecord(s.sample_id);
+        const row = [
+          s.sample_id, s.place_name, s.rating, s.estimated_year, s.review_text,
+          r.workspace || "", r.comfort || "", r.affordability || "",
+          r.menu_service || "", r.facilities_access || "",
+          r.catatan || "", activeSlug
+        ].map(csvEscape);
+        lines.push(row.join(","));
+      });
+      const csvContent = "\uFEFF" + lines.join("\r\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gold_sample_150_" + activeSlug + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV diunduh: gold_sample_150_" + activeSlug + ".csv");
+    }
+
+    function parseCsv(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "");
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (clean[i + 1] === '"') {
+              field += '"';
+              i++;
+            } else {
+              inQuotes = false;
+            }
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(field);
+            field = "";
+          } else if (ch === "\r") {
+            if (clean[i + 1] === "\n") i++;
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else if (ch === "\n") {
+            row.push(field);
+            rows.push(row);
+            row = [];
+            field = "";
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    function importCsvText(text) {
+      const rows = parseCsv(text);
+      if (rows.length < 2) {
+        window.alert("File CSV kosong atau format tidak valid.");
+        return;
+      }
+      const hdr = rows[0].map(h => h.trim());
+      const colIdx = {};
+      hdr.forEach((h, idx) => { colIdx[h] = idx; });
+      if (colIdx.sample_id === undefined) {
+        window.alert("Kolom sample_id tidak ditemukan di file CSV.");
+        return;
+      }
+      let imported = 0;
+      for (let r = 1; r < rows.length; r++) {
+        const cols = rows[r];
+        const sid = (cols[colIdx.sample_id] || "").trim();
+        if (!sid) continue;
+        const ws = (cols[colIdx.workspace] || "").trim();
+        const cf = (cols[colIdx.comfort] || "").trim();
+        const af = (cols[colIdx.affordability] || "").trim();
+        const ms = (cols[colIdx.menu_service] || "").trim();
+        const fa = (cols[colIdx.facilities_access] || "").trim();
+        const cat = (cols[colIdx.catatan] || "").trim();
+        const hasAny = Boolean(ws || cf || af || ms || fa || cat);
+        if (hasAny) {
+          labelsMap[sid] = {
+            workspace: ws,
+            comfort: cf,
+            affordability: af,
+            menu_service: ms,
+            facilities_access: fa,
+            catatan: cat,
+            reviewed: true
+          };
+          imported++;
+        }
+      }
+      saveLabels();
+      renderCurrentCard();
+      showToast("Berhasil impor " + imported + " baris terisi.");
+    }
+
+    // Wire events
+    document.getElementById("annotatorSelect").addEventListener("change", e => {
+      activeSlug = e.target.value;
+      safeSet("wfc_gold150_active_slug_v1", activeSlug);
+      loadLabelsFor(activeSlug);
+      currentSampleId = SAMPLES[0].sample_id;
+      renderAnnotatorSelect();
+      renderCurrentCard();
+      showToast("Pindah ke profil: " + activeSlug);
+    });
+
+    document.getElementById("addAnnotatorBtn").addEventListener("click", () => {
+      const rawName = window.prompt("Masukkan nama penilai baru (misal: Rina atau Annotator 3):");
+      if (!rawName || !rawName.trim()) return;
+      const label = rawName.trim();
+      const slug = slugify(label);
+      if (!profiles.some(p => p.slug === slug)) {
+        profiles.push({ slug, label });
+        safeSet(PROFILES_KEY, JSON.stringify(profiles));
+      }
+      activeSlug = slug;
+      safeSet("wfc_gold150_active_slug_v1", activeSlug);
+      loadLabelsFor(activeSlug);
+      currentSampleId = SAMPLES[0].sample_id;
+      renderAnnotatorSelect();
+      renderCurrentCard();
+      showToast("Profil aktif: " + label);
+    });
+
+    document.querySelectorAll(".pill-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.getAttribute("data-filter");
+        renderCurrentCard();
+      });
+    });
+
+    document.getElementById("jumpSelect").addEventListener("change", e => {
+      if (e.target.value) {
+        currentSampleId = e.target.value;
+        renderCurrentCard();
+      }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => moveRelative(-1));
+    document.getElementById("saveNextBtn").addEventListener("click", saveCurrentAndNext);
+    document.getElementById("downloadBtn").addEventListener("click", downloadCsv);
+
+    document.getElementById("importCsvBtn").addEventListener("click", () => {
+      document.getElementById("importCsvInput").click();
+    });
+
+    document.getElementById("importCsvInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => importCsvText(String(reader.result || ""));
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("resetAnnotatorBtn").addEventListener("click", () => {
+      const activeObj = profiles.find(p => p.slug === activeSlug) || profiles[0];
+      if (!window.confirm("Hapus semua pilihan yang tersimpan untuk " + activeObj.label + "?")) return;
+      safeRemove(DATA_KEY_PREFIX + activeSlug);
+      labelsMap = {};
+      currentSampleId = SAMPLES[0].sample_id;
+      renderCurrentCard();
+      showToast("Data " + activeObj.label + " direset.");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.altKey && e.key === "ArrowLeft") {
+        e.preventDefault();
+        moveRelative(-1);
+      } else if (e.altKey && e.key === "ArrowRight") {
+        e.preventDefault();
+        saveCurrentAndNext();
+      } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        saveCurrentAndNext();
+      }
+    });
+
+    // Init
+    loadLabelsFor(activeSlug);
+    renderAnnotatorSelect();
+    renderCurrentCard();
+  </script>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const MODE = "anotasi_150";
+      const OTHER_URL = MODE === "anotasi_150" ? "./validasi_30_kafe.html" : "./anotasi_150.html";
+      const OTHER_LABEL = MODE === "anotasi_150" ? "Lanjut ke Validasi 30 Kafe" : "Lanjut ke Anotasi 150 Ulasan";
+      const ACTIVE_KEY = "wfc_suite_active_annotator";
+      const SUBMITTED_PREFIX = "wfc_suite_submitted_v1::";
+
+      function getCurrentSlugAndLabel() {
+        const sel = document.getElementById(MODE === "anotasi_150" ? "annotatorSelect" : "evalSelect");
+        if (sel && sel.value) {
+          const opt = sel.options[sel.selectedIndex];
+          return { slug: sel.value, label: opt ? opt.textContent : sel.value };
+        }
+        return { slug: "penilai", label: "Penilai" };
+      }
+
+      // Keep shared Home identity synced if user switches/adds annotator inside form
+      const selEl = document.getElementById(MODE === "anotasi_150" ? "annotatorSelect" : "evalSelect");
+      if (selEl) {
+        selEl.addEventListener("change", () => {
+          try { window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(getCurrentSlugAndLabel())); } catch (e) {}
+        });
+      }
+
+      // Top navigation banner (Home & switch form)
+      const appEl = document.querySelector(".app");
+      if (appEl) {
+        const navBar = document.createElement("div");
+        navBar.className = "card";
+        navBar.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;";
+        navBar.innerHTML =
+          '<a id="suiteHomeLink" href="./index.html" style="font-size:13.5px;font-weight:600;text-decoration:none;color:#1d4ed8;">&larr; Kembali ke Halaman Home</a>' +
+          '<a id="suiteSwitchLink" href="' + OTHER_URL + '" style="font-size:13px;font-weight:600;text-decoration:none;color:#1c1917;background:#faf8f4;border:1px solid #e2ddd3;padding:6px 11px;border-radius:8px;">' + OTHER_LABEL + ' &rarr;</a>';
+        appEl.insertBefore(navBar, appEl.firstChild);
+
+        const switchLink = document.getElementById("suiteSwitchLink");
+        if (switchLink) {
+          switchLink.addEventListener("click", () => {
+            const cur = getCurrentSlugAndLabel();
+            try { window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(cur)); } catch (e) {}
+            switchLink.href = OTHER_URL + "?annotator=" + encodeURIComponent(cur.slug) + "&name=" + encodeURIComponent(cur.label);
+          });
+        }
+      }
+
+      // Add Submit to Google Sheets + Download JSON bar inside nav-footer
+      const navFooter = document.querySelector(".nav-footer");
+      if (navFooter) {
+        const extraWrap = document.createElement("div");
+        extraWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;margin-top:8px;padding-top:10px;border-top:1px dashed #e2ddd3;justify-content:space-between;";
+
+        const leftInfo = document.createElement("div");
+        leftInfo.id = "suiteSubmitMsg";
+        leftInfo.style.cssText = "font-size:12.5px;color:#6b655c;";
+        leftInfo.textContent = "Setelah selesai, kirim hasil langsung ke Google Sheets atau unduh JSON/CSV.";
+
+        const btnGroup = document.createElement("div");
+        btnGroup.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;";
+
+        const jsonBtn = document.createElement("button");
+        jsonBtn.type = "button";
+        jsonBtn.textContent = "Download JSON";
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "btn-primary";
+        submitBtn.textContent = "Kirim Hasil ke Google Sheets";
+
+        btnGroup.appendChild(jsonBtn);
+        btnGroup.appendChild(submitBtn);
+        extraWrap.appendChild(leftInfo);
+        extraWrap.appendChild(btnGroup);
+        navFooter.appendChild(extraWrap);
+
+        function buildSuitePayload() {
+          const slug = MODE === "anotasi_150"
+            ? (window.localStorage.getItem("wfc_gold150_active_slug_v1") || "penilai")
+            : (window.localStorage.getItem("wfc_val30_active_v1") || "penilai");
+          const dataKey = (MODE === "anotasi_150" ? "wfc_gold150_data_v1::" : "wfc_val30_data_v1::") + slug;
+          const stored = JSON.parse(window.localStorage.getItem(dataKey) || "{}");
+          const submittedAt = new Date().toISOString();
+
+          if (MODE === "anotasi_150") {
+            const rows = SAMPLES.map(s => {
+              const r = stored[s.sample_id] || {};
+              return {
+                sample_id: s.sample_id,
+                place_name: s.place_name,
+                rating: s.rating,
+                estimated_year: s.estimated_year,
+                review_text: s.review_text,
+                workspace: r.workspace || "",
+                comfort: r.comfort || "",
+                affordability: r.affordability || "",
+                menu_service: r.menu_service || "",
+                facilities_access: r.facilities_access || "",
+                catatan: r.catatan || "",
+                annotator: slug
+              };
+            });
+            const completed = rows.filter(x => stored[x.sample_id] && stored[x.sample_id].reviewed).length;
+            return { form_type: "anotasi_150", annotator: slug, submitted_at: submittedAt, completed_count: completed, total_items: rows.length, rows };
+          } else {
+            const reqKeys = ["dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc"];
+            const rows = CAFES.map(c => {
+              const r = stored[c.val_id] || {};
+              return {
+                val_id: c.val_id,
+                place_name: c.place_name,
+                kecamatan: c.kecamatan,
+                address: c.address,
+                maps_url: c.maps_url,
+                dukungan_kerja: r.dukungan_kerja || "",
+                kenyamanan: r.kenyamanan || "",
+                fasilitas: r.fasilitas || "",
+                akses: r.akses || "",
+                kelayakan_wfc: r.kelayakan_wfc || "",
+                catatan: r.catatan || "",
+                evaluator: slug
+              };
+            });
+            const completed = rows.filter(x => reqKeys.every(k => ["1", "2", "3", "4", "5"].includes(String(x[k] || "")))).length;
+            return { form_type: "validasi_30_kafe", annotator: slug, submitted_at: submittedAt, completed_count: completed, total_items: rows.length, rows };
+          }
+        }
+
+        function downloadJsonBackup(payload) {
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = MODE + "_" + payload.annotator + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        jsonBtn.addEventListener("click", () => {
+          const payload = buildSuitePayload();
+          downloadJsonBackup(payload);
+          leftInfo.style.color = "#15803d";
+          leftInfo.textContent = "JSON diunduh (" + payload.completed_count + "/" + payload.total_items + " item terisi).";
+        });
+
+        submitBtn.addEventListener("click", async () => {
+          const payload = buildSuitePayload();
+          if (payload.completed_count === 0) {
+            window.alert("Belum ada item yang diisi untuk dikirim.");
+            return;
+          }
+          if (payload.completed_count < payload.total_items) {
+            const ok = window.confirm("Baru " + payload.completed_count + " dari " + payload.total_items + " item yang terisi. Tetap kirim sekarang?");
+            if (!ok) return;
+          }
+          const webhookUrl = (window.ANNOTATOR_CONFIG && window.ANNOTATOR_CONFIG.sheetsWebhookUrl || "").trim();
+          if (!webhookUrl) {
+            window.alert("URL Google Sheets belum diisi di config.js. File JSON akan diunduh otomatis sebagai cadangan.");
+            downloadJsonBackup(payload);
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Mengirim ke Google Sheets...";
+          leftInfo.style.color = "#1d4ed8";
+          leftInfo.textContent = "Sedang mengirim " + payload.rows.length + " baris...";
+
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+            const stamp = new Date().toLocaleString("id-ID");
+            window.localStorage.setItem(
+              SUBMITTED_PREFIX + MODE + "::" + payload.annotator,
+              JSON.stringify({ at: stamp, count: payload.completed_count })
+            );
+            leftInfo.style.color = "#15803d";
+            leftInfo.textContent = "Terkirim ke Google Sheets (" + payload.completed_count + "/" + payload.total_items + " item). Terima kasih!";
+            submitBtn.textContent = "Terkirim! (Kirim Ulang)";
+          } catch (err) {
+            leftInfo.style.color = "#b91c1c";
+            leftInfo.textContent = "Gagal mengirim via internet. Silakan unduh JSON/CSV dan kirim manual.";
+            downloadJsonBackup(payload);
+            submitBtn.textContent = "Kirim Hasil ke Google Sheets";
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Validasi Kafe WFC Surabaya Timur</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e2ddd3;
+      --text: #1c1917;
+      --muted: #6b655c;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pill-ok { background: var(--ok-bg); color: var(--ok); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1 1 240px;
+      font: inherit;
+      font-size: 14px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    button, a.btn {
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { filter: brightness(0.95); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .task-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .task-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .task-card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .task-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .prog-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .prog-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #ebe6dc;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .submit-state {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .submit-state.done { color: var(--ok); }
+
+    .tips {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tips li { margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card hero">
+      <h1>Portal Penilaian &amp; Validasi Kafe WFC Surabaya Timur</h1>
+      <p>Penelitian UGT107. Isi nama Anda sekali di bawah, lalu pilih form mana yang ingin dikerjakan terlebih dahulu. Progres tersimpan otomatis di browser perangkat ini.</p>
+      <div id="webhookStatus" class="status-pill pill-warn">Mengecek koneksi Google Sheets...</div>
+    </div>
+
+    <div class="card">
+      <label for="nameInput" style="font-size:14px;font-weight:700;">1. Identitas Penilai / Annotator</label>
+      <div class="name-row">
+        <input type="text" id="nameInput" placeholder="Masukkan nama atau inisial Anda (misal: Rina)" />
+        <button type="button" class="btn-primary" id="saveNameBtn">Gunakan Nama Ini</button>
+      </div>
+      <div id="activeIdentityMsg" style="margin-top:8px;font-size:12.5px;color:var(--muted);"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card task-card">
+        <div>
+          <span class="task-badge">Form 1 &middot; 150 Item (&plusmn; 15-25 menit)</span>
+          <h2>Anotasi 150 Ulasan Kafe</h2>
+          <p>Menandai 5 aspek WFC (Positif, Negatif, Netral, atau Tidak Dibahas) pada sampel ulasan Google Maps Surabaya Timur secara blind.</p>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <strong id="p1Text">0 / 150 selesai</strong>
+            <span id="p1Pct">0%</span>
+          </div>
+          <div class="prog-bg"><div class="prog-fill" id="p1Bar"></div></div>
+          <div id="p1Submitted" class="submit-state">Status kirim: Belum dikirim</div>
+        </div>
+        <a class="btn btn-primary" id="openForm1Btn" href="./anotasi_150.html">Buka Form Anotasi 150 Ulasan &rarr;</a>
+      </div>
+
+      <div class="card task-card">
+        <div>
+          <span class="task-badge">Form 2 &middot; 30 Kafe (&plusmn; 10-15 menit)</span>
+          <h2>Validasi 30 Kafe WFC</h2>
+          <p>Menilai kelayakan 30 kafe Surabaya Timur dengan skala 1 sampai 5 beserta tautan langsung Google Maps tanpa melihat label model.</p>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-meta">
+            <strong id="p2Text">0 / 30 selesai</strong>
+            <span id="p2Pct">0%</span>
+          </div>
+          <div class="prog-bg"><div class="prog-fill" id="p2Bar"></div></div>
+          <div id="p2Submitted" class="submit-state">Status kirim: Belum dikirim</div>
+        </div>
+        <a class="btn btn-primary" id="openForm2Btn" href="./validasi_30_kafe.html">Buka Form Validasi 30 Kafe &rarr;</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:13.5px;">Petunjuk Singkat:</strong>
+      <ul class="tips" style="margin-top:6px;">
+        <li>Anda bebas memilih urutan form (boleh mengerjakan Form 2 lebih dulu atau bergantian).</li>
+        <li>Setiap klik jawaban otomatis tersimpan di browser sehingga aman ditutup dan dilanjutkan nanti pada perangkat yang sama.</li>
+        <li>Setelah selesai mengisi satu form, tekan tombol <strong>Kirim ke Google Sheets</strong> di bagian bawah form (tersedia juga tombol <strong>Download JSON</strong> &amp; <strong>Download CSV</strong>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    const ACTIVE_KEY = "wfc_suite_active_annotator";
+    const SUBMITTED_PREFIX = "wfc_suite_submitted_v1::";
+
+    function slugify(name) {
+      const s = String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+      return s || "penilai";
+    }
+
+    function readJson(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function loadActiveIdentity() {
+      const saved = readJson(ACTIVE_KEY, null);
+      if (saved && saved.slug) return saved;
+      return { slug: "penilai", label: "Penilai" };
+    }
+
+    function saveActiveIdentity(label) {
+      const cleanLabel = String(label || "").trim() || "Penilai";
+      const obj = { slug: slugify(cleanLabel), label: cleanLabel };
+      try { window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(obj)); } catch (e) {}
+      return obj;
+    }
+
+    function renderWebhookBanner() {
+      const el = document.getElementById("webhookStatus");
+      const url = (window.ANNOTATOR_CONFIG && window.ANNOTATOR_CONFIG.sheetsWebhookUrl || "").trim();
+      if (url) {
+        el.className = "status-pill pill-ok";
+        el.textContent = "Auto-simpan ke Google Sheets: AKTIF";
+      } else {
+        el.className = "status-pill pill-warn";
+        el.textContent = "Google Sheets URL belum diisi di config.js (mode cadangan Download JSON/CSV tetap aktif)";
+      }
+    }
+
+    function refreshCards() {
+      const id = loadActiveIdentity();
+      document.getElementById("nameInput").value = id.label;
+      document.getElementById("activeIdentityMsg").textContent = "ID aktif saat ini: " + id.label + " (kode: " + id.slug + ")";
+
+      const q = "?annotator=" + encodeURIComponent(id.slug) + "&name=" + encodeURIComponent(id.label);
+      document.getElementById("openForm1Btn").href = "./anotasi_150.html" + q;
+      document.getElementById("openForm2Btn").href = "./validasi_30_kafe.html" + q;
+
+      // Form 1 progress
+      const d1 = readJson("wfc_gold150_data_v1::" + id.slug, {});
+      const c1 = Object.values(d1).filter(r => r && r.reviewed).length;
+      const pct1 = Math.min(100, Math.round((c1 / 150) * 100));
+      document.getElementById("p1Text").textContent = c1 + " / 150 selesai";
+      document.getElementById("p1Pct").textContent = pct1 + "%";
+      document.getElementById("p1Bar").style.width = pct1 + "%";
+      const sub1 = readJson(SUBMITTED_PREFIX + "anotasi_150::" + id.slug, null);
+      const s1El = document.getElementById("p1Submitted");
+      if (sub1 && sub1.at) {
+        s1El.className = "submit-state done";
+        s1El.textContent = "Status kirim: Terkirim (" + sub1.count + " item pada " + sub1.at + ")";
+      } else {
+        s1El.className = "submit-state";
+        s1El.textContent = "Status kirim: Belum dikirim";
+      }
+
+      // Form 2 progress
+      const d2 = readJson("wfc_val30_data_v1::" + id.slug, {});
+      const reqKeys = ["dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc"];
+      const c2 = Object.values(d2).filter(r => r && reqKeys.every(k => ["1", "2", "3", "4", "5"].includes(String(r[k] || "")))).length;
+      const pct2 = Math.min(100, Math.round((c2 / 30) * 100));
+      document.getElementById("p2Text").textContent = c2 + " / 30 selesai";
+      document.getElementById("p2Pct").textContent = pct2 + "%";
+      document.getElementById("p2Bar").style.width = pct2 + "%";
+      const sub2 = readJson(SUBMITTED_PREFIX + "validasi_30_kafe::" + id.slug, null);
+      const s2El = document.getElementById("p2Submitted");
+      if (sub2 && sub2.at) {
+        s2El.className = "submit-state done";
+        s2El.textContent = "Status kirim: Terkirim (" + sub2.count + " kafe pada " + sub2.at + ")";
+      } else {
+        s2El.className = "submit-state";
+        s2El.textContent = "Status kirim: Belum dikirim";
+      }
+    }
+
+    document.getElementById("saveNameBtn").addEventListener("click", () => {
+      saveActiveIdentity(document.getElementById("nameInput").value);
+      refreshCards();
+    });
+
+    document.getElementById("nameInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        saveActiveIdentity(document.getElementById("nameInput").value);
+        refreshCards();
+      }
+    });
+
+    renderWebhookBanner();
+    refreshCards();
+  </script>
+</body>
+</html>

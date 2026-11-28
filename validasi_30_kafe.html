@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Validasi Domain Blind 30 Kafe WFC Surabaya Timur</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #faf8f4;
+      --border: #e2ddd3;
+      --text: #1c1917;
+      --muted: #6b655c;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-bg: #ccfbf1;
+      --neg: #b91c1c;
+      --neg-bg: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .title-wrap p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .eval-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select, input[type="text"] {
+      font: inherit;
+      font-size: 13.5px;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    button, a.btn-link {
+      display: inline-block;
+      text-decoration: none;
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+
+    button:hover, a.btn-link:hover { background: var(--surface-soft); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #1e40af; }
+
+    .btn-success {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .btn-success:hover { background: #115e59; }
+
+    .btn-maps {
+      background: #fffbeb;
+      border-color: #f59e0b;
+      color: #92400e;
+      font-size: 13px;
+      padding: 6px 12px;
+    }
+    .btn-maps:hover { background: #fef3c7; }
+
+    .btn-danger-ghost {
+      color: var(--neg);
+      border-color: #f3d0d0;
+      background: #fffafa;
+      font-size: 12.5px;
+      padding: 6px 10px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e7e2d8;
+      overflow: hidden;
+      margin: 8px 0 10px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal);
+      transition: width 0.2s ease;
+    }
+
+    .filter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-tab {
+      padding: 5px 11px;
+      font-size: 12.5px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+    }
+    .pill-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cafe-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #efeae0;
+      color: #44403c;
+    }
+    .badge-done { background: #dcfce7; color: #15803d; }
+    .badge-todo { background: #f3f4f6; color: #4b5563; }
+
+    .cafe-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 13px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cafe-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .cafe-addr {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .rubric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .rubric-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fcfbf8;
+    }
+
+    .rubric-info {
+      flex: 1 1 250px;
+      min-width: 210px;
+    }
+
+    .rubric-title {
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .rubric-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .scale-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .scale-btn {
+      min-width: 44px;
+      padding: 8px 10px;
+      font-size: 13.5px;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .scale-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .notes-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .notes-wrap label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .notes-wrap input { width: 100%; }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-toast {
+      font-size: 12.5px;
+      color: #15803d;
+      font-weight: 600;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card topbar">
+      <div class="title-wrap">
+        <h1>Validasi Domain Blind 30 Kafe WFC</h1>
+        <p>Skala 1 (Sangat Tidak Layak) sampai 5 (Sangat Layak) tanpa melihat hasil kelompok sistem</p>
+      </div>
+      <div class="eval-controls">
+        <label for="evalSelect" style="font-size:13px;font-weight:600;">Penilai:</label>
+        <select id="evalSelect"></select>
+        <button type="button" id="addEvalBtn">+ Penilai</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;">
+        <div>
+          <strong id="progressText">0 / 30 selesai</strong>
+          <span id="slugLabel" style="color:var(--muted);margin-left:8px;"></span>
+        </div>
+        <div class="status-toast" id="statusToast"></div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <div class="filter-nav">
+        <div class="pill-group">
+          <button type="button" class="pill-tab active" data-filter="all">Semua (30)</button>
+          <button type="button" class="pill-tab" data-filter="todo">Belum</button>
+          <button type="button" class="pill-tab" data-filter="done">Sudah</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:13px;">
+          <label for="jumpSelect">Loncat:</label>
+          <select id="jumpSelect"></select>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cafe-header">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="badge" id="badgeValId">VAL_01</span>
+          <span class="badge" id="badgeKec">Kecamatan</span>
+          <span class="badge badge-todo" id="badgeStatus">Belum Dinilai</span>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);" id="posLabel">1 / 30</span>
+      </div>
+
+      <div class="cafe-box">
+        <div>
+          <h2 class="cafe-title" id="cafeNameLabel">-</h2>
+          <p class="cafe-addr" id="cafeAddrLabel">-</p>
+        </div>
+        <a class="btn-link btn-maps" id="mapsLink" href="#" target="_blank" rel="noopener">Buka di Google Maps</a>
+      </div>
+
+      <div class="rubric-list" id="rubricList"></div>
+
+      <div class="notes-wrap">
+        <label for="notesInput">Catatan opsional (misal: pernah berkunjung / foto menunjukkan banyak meja laptop):</label>
+        <input type="text" id="notesInput" placeholder="Boleh dikosongkan..." />
+      </div>
+
+      <div class="nav-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="prevBtn">&larr; Sebelumnya</button>
+          <button type="button" class="btn-primary" id="saveNextBtn">Simpan &amp; Lanjut &rarr;</button>
+        </div>
+        <button type="button" class="btn-success" id="downloadBtn">Download CSV</button>
+      </div>
+    </div>
+
+    <div class="card footer-tools">
+      <div>Panduan: 1 = Sangat Kurang, 2 = Kurang, 3 = Cukup, 4 = Baik, 5 = Sangat Baik untuk WFC.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input type="file" id="importCsvInput" accept=".csv" style="display:none;" />
+        <button type="button" id="importCsvBtn">Import CSV Lama</button>
+        <button type="button" class="btn-danger-ghost" id="resetBtn">Reset Penilai Ini</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    (function () {
+      const MODE = "validasi_30_kafe";
+      const ACTIVE_KEY = "wfc_suite_active_annotator";
+      function slugifyPre(s) {
+        return (String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")) || "penilai";
+      }
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qSlug = params.get("annotator");
+        const qName = params.get("name");
+        const saved = JSON.parse(window.localStorage.getItem(ACTIVE_KEY) || "null");
+        if (qSlug || (saved && saved.slug)) {
+          const targetSlug = slugifyPre(qSlug || saved.slug);
+          const targetLabel = (qName || (saved && saved.label) || targetSlug).trim();
+          window.localStorage.setItem(ACTIVE_KEY, JSON.stringify({ slug: targetSlug, label: targetLabel }));
+          const pKey = MODE === "anotasi_150" ? "wfc_gold150_profiles_v1" : "wfc_val30_profiles_v1";
+          const aKey = MODE === "anotasi_150" ? "wfc_gold150_active_slug_v1" : "wfc_val30_active_v1";
+          const curProfiles = JSON.parse(window.localStorage.getItem(pKey) || "[]");
+          const cleanProfiles = Array.isArray(curProfiles) ? curProfiles.slice() : [];
+          if (!cleanProfiles.some(p => p.slug === targetSlug)) {
+            cleanProfiles.unshift({ slug: targetSlug, label: targetLabel });
+          }
+          window.localStorage.setItem(pKey, JSON.stringify(cleanProfiles));
+          window.localStorage.setItem(aKey, targetSlug);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script>
+    const CAFES = [{"val_id": "VAL_01", "place_name": "Hasta", "kecamatan": "Tenggilis Mejoyo", "address": "Jl. Tenggilis Mulya No.14, Tenggilis Mejoyo, Kec. Tenggilis Mejoyo, Surabaya, Jawa Timur 60292", "maps_url": "https://www.google.com/maps/place/Hasta/data=!4m7!3m6!1s0x2dd7fbcae9dc6e4b:0x242144ae4fad2e8d!8m2!3d-7.3225449!4d112.7548019!16s%2Fg%2F11yv7nwjpy!19sChIJS27c6cr71y0RjS6tT65EISQ?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_02", "place_name": "Sand Box Cafe - Pakuwon City Mall", "kecamatan": "Mulyorejo", "address": "Pakuwon Town Square AA1-25, Kejawaan Putih Tamba, Mulyorejo, Surabaya, East Java 60112", "maps_url": "https://www.google.com/maps/place/Sand+Box+Cafe+-+Pakuwon+City+Mall/data=!4m7!3m6!1s0x2dd7fb4ec9ae7841:0xf4bada25cfe5a4bb!8m2!3d-7.2761492!4d112.8051428!16s%2Fg%2F11q1vsf__c!19sChIJQXiuyU771y0Ru6TlzyXauvQ?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_03", "place_name": "Kedai Holden", "kecamatan": "Tenggilis Mejoyo", "address": "Jl. Tenggilis Mejoyo Selatan I No.1, Tenggilis Mejoyo, Kec. Tenggilis Mejoyo, Surabaya, Jawa Timur 60292", "maps_url": "https://www.google.com/maps/place/Kedai+Holden/data=!4m7!3m6!1s0x2dd7fb3905420cd9:0x95d23bb4233da3c4!8m2!3d-7.3208888!4d112.7613812!16s%2Fg%2F11ywy2l44v!19sChIJ2QxCBTn71y0RxKM9I7Q70pU?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_04", "place_name": "Kopi Kenangan - Grand Eastern Surabaya", "kecamatan": "Sukolilo", "address": "Grand Eastern Surabaya, Keputih, Kec. Sukolilo, Surabaya, Jawa Timur 60111", "maps_url": "https://www.google.com/maps/place/Kopi+Kenangan+-+Grand+Eastern+Surabaya/data=!4m7!3m6!1s0x2dd7f1cd0f957def:0x4367c5e17e444180!8m2!3d-7.2918566!4d112.8133979!16s%2Fg%2F11yr97vp77!19sChIJ732VD83x1y0RgEFEfuHFZ0M?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_05", "place_name": "Repubica resto dan cafe", "kecamatan": "Rungkut", "address": "Jl. Dr. Ir. H. Soekarno No.338, Kedung Baruk, Kec. Rungkut, Surabaya, Jawa Timur 60298", "maps_url": "https://www.google.com/maps/place/Repubica+resto+dan+cafe/data=!4m7!3m6!1s0x2dd7fb3fe3675217:0x1a15a2bd279454d5!8m2!3d-7.315972!4d112.780663!16s%2Fg%2F11k6tgr2_6!19sChIJF1Jn4z_71y0R1VSUJ72iFRo?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_06", "place_name": "Cafe Sonata", "kecamatan": "Sukolilo", "address": "Ruko Galaxi Bumi Permai Tahap 2 blok J1 no. 33, Semolowaru, Kec. Sukolilo, Surabaya, Jawa Timur 60119", "maps_url": "https://www.google.com/maps/place/Cafe+Sonata/data=!4m7!3m6!1s0x2dd7fb2b077c06c7:0x4f90e67219b03fbb!8m2!3d-7.3017624!4d112.783868!16s%2Fg%2F11y0pgph_5!19sChIJxwZ8Byv71y0Ruz-wGXLmkE8?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_07", "place_name": "Kedai Kopi Cengengesan", "kecamatan": "Sukolilo", "address": "Jl. Keputih Tegal I No.1 A, Keputih, Kec. Sukolilo, Surabaya, Jawa Timur 60111", "maps_url": "https://www.google.com/maps/place/Kedai+Kopi+Cengengesan/data=!4m7!3m6!1s0x2dd7fa7a8b11fccf:0xef267c3408591656!8m2!3d-7.2851112!4d112.7627609!16s%2Fg%2F11dylr9b4h!19sChIJz_wRi3r61y0RVhZZCDR8Ju8?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_08", "place_name": "Barca Coffee", "kecamatan": "Sukolilo", "address": "Jl. Semolowaru Tengah I No.27, Semolowaru, Kec. Sukolilo, Surabaya, Jawa Timur 60119", "maps_url": "https://www.google.com/maps/place/Barca+Coffee/data=!4m7!3m6!1s0x2dd7fbd882b7bbad:0xc07650adab6e7b77!8m2!3d-7.3019866!4d112.7791877!16s%2Fg%2F11r8mn6sy8!19sChIJrbu3gtj71y0Rd3tuq61QdsA?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_09", "place_name": "Coffeetorium Cafe & Roastwork", "kecamatan": "Rungkut", "address": "Jalan Raya Kedungasem Perumahan Springville Residence No.AA-17, Kedung Baruk, Kec. Rungkut, Surabaya, Jawa Timur 60298", "maps_url": "https://www.google.com/maps/place/Coffeetorium+Cafe+%26+Roastwork/data=!4m7!3m6!1s0x2dd7fb4d3d086167:0xd800f58b606fcb68!8m2!3d-7.3214809!4d112.7737687!16s%2Fg%2F11wg94yy_v!19sChIJZ2EIPU371y0RaMtvYIv1ANg?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_10", "place_name": "Pansa Coffee House", "kecamatan": "Rungkut", "address": "Jl. Rungkut Asri Timur XII No.81, Rungkut Kidul, Kec. Rungkut, Surabaya - Kota, Jawa Timur 60293", "maps_url": "https://www.google.com/maps/place/Pansa+Coffee+House/data=!4m7!3m6!1s0x2dd7fb6fd1fa47d5:0x3828294aa46c4291!8m2!3d-7.3309823!4d112.7859794!16s%2Fg%2F11vylglxcz!19sChIJ1Uf60W_71y0RkUJspEopKDg?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_11", "place_name": "Cangkir Coffee - Ngagel", "kecamatan": "Gubeng", "address": "Jl. Ngagel Tim. No.3, Pucang Sewu, Kec. Gubeng, Surabaya, Jawa Timur 60283", "maps_url": "https://www.google.com/maps/place/Cangkir+Coffee+-+Ngagel/data=!4m7!3m6!1s0x2dd7fbb8228bf2fd:0x8638f7c2cbedc24!8m2!3d-7.2879509!4d112.750437!16s%2Fg%2F11byykyf89!19sChIJ_fKLIrj71y0RJNy-LHyPYwg?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_12", "place_name": "Fore Coffee - Merr, Surabaya", "kecamatan": "Rungkut", "address": "MQHJ+V8J, Jl. Dr. Ir. H. Soekarno No.396, Kedung Baruk, Kec. Rungkut, Surabaya, Jawa Timur 60298", "maps_url": "https://www.google.com/maps/place/Fore+Coffee+-+Merr,+Surabaya/data=!4m7!3m6!1s0x2dd7fb60d3198657:0x881c5a806ddb0f71!8m2!3d-7.3204171!4d112.7807402!16s%2Fg%2F11lng5t2g8!19sChIJV4YZ02D71y0RcQ_bbYBaHIg?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_13", "place_name": "Excelso - Dharmahusada", "kecamatan": "Mulyorejo", "address": "Jl. Dr. Ir. H. Soekarno No.28 Blk L-179, Mulyorejo, Kec. Mulyorejo, Surabaya, Jawa Timur 60115", "maps_url": "https://www.google.com/maps/place/Excelso+-+Dharmahusada/data=!4m7!3m6!1s0x2dd7fbfbb35e44dd:0xe97314a63f03637b!8m2!3d-7.2733237!4d112.7815137!16s%2Fg%2F11tmhk9qnn!19sChIJ3URes_v71y0Re2MDP6YUc-k?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_14", "place_name": "Kopi Konnichiwa Dharmahusada", "kecamatan": "Gubeng", "address": "Jl. Dharmahusada Indah Bar. No.I 3G, Mojo, Kec. Gubeng, Surabaya, Jawa Timur 60285", "maps_url": "https://www.google.com/maps/place/Kopi+Konnichiwa+Dharmahusada/data=!4m7!3m6!1s0x2dd7fb71c9d40539:0xba52dccd5d09ee9d!8m2!3d-7.2695434!4d112.772874!16s%2Fg%2F11r8v3tjzv!19sChIJOQXUyXH71y0Rne4JXc3cUro?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_15", "place_name": "Kopi Kenangan - Dharmahusada", "kecamatan": "Gubeng", "address": "Jl. Dharmahusada No.72-58, Mojo, Kec. Gubeng, Surabaya, Jawa Timur 60285", "maps_url": "https://www.google.com/maps/place/Kopi+Kenangan+-+Dharmahusada/data=!4m7!3m6!1s0x2dd7fb3987e08647:0x1d391feecd1e4285!8m2!3d-7.2660799!4d112.7644195!16s%2Fg%2F11rv58xtgp!19sChIJR4bghzn71y0RhUIeze4fOR0?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_16", "place_name": "Starbucks - Pakuwon City Mall", "kecamatan": "Mulyorejo", "address": "East Coast Center, Jl. Raya Laguna KJW Putih Tambak No.2 Level G, Kejawaan Putih Tamba, Kec. Mulyorejo, Surabaya, Jawa Timur 60112", "maps_url": "https://www.google.com/maps/place/Starbucks+-+Pakuwon+City+Mall/data=!4m7!3m6!1s0x2dd7fa093d819c6f:0x172fd07470566417!8m2!3d-7.277085!4d112.8060448!16s%2Fg%2F1pzxxmk_c!19sChIJb5yBPQn61y0RF2RWcHTQLxc?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_17", "place_name": "RO Coffee Lab", "kecamatan": "Sukolilo", "address": "Jl. Raya Manyar No.51, Menur Pumpungan, Kec. Sukolilo, Surabaya, Jawa Timur 60118", "maps_url": "https://www.google.com/maps/place/RO+Coffee+Lab/data=!4m7!3m6!1s0x2dd7fbc1415a6e11:0x8fbfba1b51d96ffc!8m2!3d-7.2917788!4d112.7629122!16s%2Fg%2F11yp8hywp6!19sChIJEW5aQcH71y0R_G_ZURu6v48?authuser=0&g_ep=EgoyMDI2MTExNy4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_18", "place_name": "TETRA Coffee & Eatery - Surabaya", "kecamatan": "Gubeng", "address": "Jl. Kertajaya No.78, Kertajaya, Kec. Gubeng, Surabaya, Jawa Timur 60282", "maps_url": "https://www.google.com/maps/place/TETRA+Coffee+%26+Eatery+-+Surabaya/data=!4m7!3m6!1s0x2dd7fb73b554413b:0x385bdc7442e7c05!8m2!3d-7.2782914!4d112.7532476!16s%2Fg%2F11x970s5yk!19sChIJO0FUtXP71y0RBXwuRMe9hQM?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_19", "place_name": "THE ROOFTOP - COFFEE & BAR", "kecamatan": "Rungkut", "address": "PERUM YKP PANDUGO I No.PA/12, Penjaringan Sari, Kec. Rungkut, Surabaya, Jawa Timur 60297", "maps_url": "https://www.google.com/maps/place/THE+ROOFTOP+-+COFFEE+%26+BAR/data=!4m7!3m6!1s0x2dd7fb001125fa43:0xb79693b3b168fc0d!8m2!3d-7.3210474!4d112.7859654!16s%2Fg%2F11z0z00q_v!19sChIJQ_olEQD71y0RDfxosbOTlrc?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_20", "place_name": "Teman Nongkrong Cafe", "kecamatan": "Rungkut", "address": "Jl. Raya Medokan Sawah No.23, Medokan Ayu, Kec. Rungkut, Surabaya, Jawa Timur 60295", "maps_url": "https://www.google.com/maps/place/Teman+Nongkrong+Cafe/data=!4m7!3m6!1s0x2dd7fb0010558363:0xa6fa8343e333ab6d!8m2!3d-7.332374!4d112.789797!16s%2Fg%2F11yrf1y98k!19sChIJY4NVEAD71y0Rbasz40OD-qY?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_21", "place_name": "Kisi Coffee", "kecamatan": "Rungkut", "address": "Jl. Rungkut Asri Barat XII No.12, Rungkut Kidul, Kec. Rungkut, Surabaya, Jawa Timur 60293", "maps_url": "https://www.google.com/maps/place/Kisi+Coffee/data=!4m7!3m6!1s0x2dd7fbfc860b7955:0x5b376b01f2224236!8m2!3d-7.3298173!4d112.7734763!16s%2Fg%2F11z2x2wp6p!19sChIJVXkLhvz71y0RNkIi8gFrN1s?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_22", "place_name": "Paperknot Coffee by NOCS", "kecamatan": "Gubeng", "address": "Jl. Sumatera No.31-B1, Gubeng, Kec. Gubeng, Surabaya, Jawa Timur 60281", "maps_url": "https://www.google.com/maps/place/Paperknot+Coffee+by+NOCS/data=!4m7!3m6!1s0x2dd7fb5df871b003:0xf2090c4bab2c66c3!8m2!3d-7.2689647!4d112.7502655!16s%2Fg%2F11zd3_h2hx!19sChIJA7Bx-F371y0Rw2Ysq0sMCfI?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_23", "place_name": "JOGLO KOPI", "kecamatan": "Sukolilo", "address": "Jl. Gebang Kidul No.33, Gebang Putih, Kec. Sukolilo, Surabaya, Jawa Timur 60117", "maps_url": "https://www.google.com/maps/place/JOGLO+KOPI/data=!4m7!3m6!1s0x2dd7fa157eb3f321:0x7a5c101fd061c85e!8m2!3d-7.2824489!4d112.787072!16s%2Fg%2F11cn3271fr!19sChIJIfOzfhX61y0RXshh0B8QXHo?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_24", "place_name": "FORE COFFEE PAKUWON CITY MALL", "kecamatan": "Mulyorejo", "address": "Jl. KJW Putih Mutiara X No.17, Kejawaan Putih Tamba, Kec. Mulyorejo, Surabaya, Jawa Timur 60112", "maps_url": "https://www.google.com/maps/place/FORE+COFFEE+PAKUWON+CITY+MALL/data=!4m7!3m6!1s0x2dd7fb82e12eaf41:0x88a1d4b085fe8e1!8m2!3d-7.2770645!4d112.8059374!16s%2Fg%2F11spkchjtf!19sChIJQa8u4YL71y0R4ehfCEsdigg?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_25", "place_name": "Kedai Kopi 32", "kecamatan": "Gubeng", "address": "Jl. Srikana No.32, Airlangga, Kec. Gubeng, Surabaya, Jawa Timur 60286", "maps_url": "https://www.google.com/maps/place/Kedai+Kopi+32/data=!4m7!3m6!1s0x2dd7fbd2481d157d:0x1ccd30a96aa39181!8m2!3d-7.2742503!4d112.7584447!16s%2Fg%2F11fz9x47ms!19sChIJfRUdSNL71y0RgZGjaqkwzRw?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_26", "place_name": "Thirty3brew Dharmahusada", "kecamatan": "Mulyorejo", "address": "Jl. Dharmahusada Indah II No.175 Blk C, Mulyorejo, Kec. Mulyorejo, Surabaya, Jawa Timur 60115", "maps_url": "https://www.google.com/maps/place/Thirty3brew+Dharmahusada/data=!4m7!3m6!1s0x2dd7fbec54373259:0x644200c19b1fbbc8!8m2!3d-7.2744615!4d112.7754919!16s%2Fg%2F11jpxq8t6n!19sChIJWTI3VOz71y0RyLsfm8EAQmQ?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_27", "place_name": "ARAH Coffee Kertajaya", "kecamatan": "Gubeng", "address": "Jl. Kertajaya No.107, Airlangga, Kec. Gubeng, Surabaya, Jawa Timur 60188", "maps_url": "https://www.google.com/maps/place/ARAH+Coffee+Kertajaya/data=!4m7!3m6!1s0x2dd7fb108d7b8665:0x41b1f0afdd830086!8m2!3d-7.2783105!4d112.757391!16s%2Fg%2F11mry3d_hk!19sChIJZYZ7jRD71y0RhgCD3a_wsUE?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_28", "place_name": "Cold 'N Brew - Gubeng", "kecamatan": "Gubeng", "address": "Jl. Bali No.11, Gubeng, Kec. Gubeng, Surabaya, Jawa Timur 60281", "maps_url": "https://www.google.com/maps/place/Cold+%27N+Brew+-+Gubeng/data=!4m7!3m6!1s0x2dd7fb9dee4ac0ed:0xd98fda4d29de01a6!8m2!3d-7.2744303!4d112.7477154!16s%2Fg%2F11y3hmxw8m!19sChIJ7cBK7p371y0RpgHeKU3aj9k?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_29", "place_name": "Deja-Vu", "kecamatan": "Gubeng", "address": "Jl. Ngagel Jaya Selatan No.33, RT.001/RW.05, Pucang Sewu, Kec. Gubeng, Surabaya, Jawa Timur 60283", "maps_url": "https://www.google.com/maps/place/Deja-Vu/data=!4m7!3m6!1s0x2dd7f964f3215fdf:0x6e4c656f316f9727!8m2!3d-7.2925846!4d112.7512433!16s%2Fg%2F119vrtf56!19sChIJ318h82T51y0RJ5dvMW9lTG4?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}, {"val_id": "VAL_30", "place_name": "Komunitas coffee and space", "kecamatan": "Gubeng", "address": "Jl. Ngagel Jaya Selatan No.127, RT.08/RW.01, Baratajaya, Kec. Gubeng, Surabaya, Jawa Timur 60284", "maps_url": "https://www.google.com/maps/place/Komunitas+coffee+and+space/data=!4m7!3m6!1s0x2dd7fb54f833f5f5:0x7811a52ca5a6dd9b!8m2!3d-7.2934256!4d112.7582858!16s%2Fg%2F11h194y52n!19sChIJ9fUz-FT71y0Rm92mpSylEXg?authuser=0&g_ep=EgoyMDI2MTExOC4wIJJjKgBIAVAD&rclk=1&hl=id"}];
+
+    const CRITERIA = [
+      { key: "dukungan_kerja", title: "1. Dukungan Kerja (Workspace)", hint: "Apakah tempat mendukung aktivitas kerja dengan laptop, WiFi, atau colokan?" },
+      { key: "kenyamanan", title: "2. Kenyamanan (Comfort)", hint: "Apakah suasana dan ruangan nyaman untuk duduk berlama-lama?" },
+      { key: "fasilitas", title: "3. Fasilitas Penunjang (Facilities)", hint: "Apakah meja, kursi, AC/area terbuka, toilet, dan parkir memadai?" },
+      { key: "akses", title: "4. Akses & Lokasi (Accessibility)", hint: "Apakah lokasi kafe mudah dijangkau dan cukup strategis?" },
+      { key: "kelayakan_wfc", title: "5. Kelayakan WFC Keseluruhan", hint: "Penilaian menyeluruh seberapa layak kafe ini direkomendasikan untuk WFC." }
+    ];
+
+    const PROFILES_KEY = "wfc_val30_profiles_v1";
+    const DATA_PREFIX = "wfc_val30_data_v1::";
+    const MEM = {};
+
+    function sGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return MEM[k] || null; } }
+    function sSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { MEM[k] = v; } }
+    function sDel(k) { try { window.localStorage.removeItem(k); } catch (e) { delete MEM[k]; } }
+
+    function slugify(s) {
+      return (String(s || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "")) || "evaluator";
+    }
+
+    let profiles = [
+      { slug: "evaluator2", label: "Evaluator 2" },
+      { slug: "penilai", label: "Penilai" }
+    ];
+    try {
+      const sp = sGet(PROFILES_KEY);
+      if (sp) {
+        const parsed = JSON.parse(sp);
+        if (Array.isArray(parsed) && parsed.length) profiles = parsed;
+      }
+    } catch (e) {}
+
+    let activeSlug = sGet("wfc_val30_active_v1") || profiles[0].slug;
+    if (!profiles.some(p => p.slug === activeSlug)) activeSlug = profiles[0].slug;
+
+    let dataMap = {};
+    let curFilter = "all";
+    let curId = CAFES[0].val_id;
+
+    function loadData(slug) {
+      dataMap = {};
+      try {
+        const raw = sGet(DATA_PREFIX + slug);
+        if (raw) dataMap = JSON.parse(raw) || {};
+      } catch (e) { dataMap = {}; }
+    }
+
+    function saveData() { sSet(DATA_PREFIX + activeSlug, JSON.stringify(dataMap)); }
+
+    function getRec(valId) {
+      return dataMap[valId] || { dukungan_kerja: "", kenyamanan: "", fasilitas: "", akses: "", kelayakan_wfc: "", catatan: "", reviewed: false };
+    }
+
+    function isComplete(rec) {
+      return CRITERIA.every(c => ["1", "2", "3", "4", "5"].includes(String(rec[c.key] || "")));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("statusToast");
+      el.textContent = msg;
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(() => { el.textContent = ""; }, 2600);
+    }
+
+    function getFiltered() {
+      if (curFilter === "todo") return CAFES.filter(c => !isComplete(getRec(c.val_id)));
+      if (curFilter === "done") return CAFES.filter(c => isComplete(getRec(c.val_id)));
+      return CAFES;
+    }
+
+    function renderSelects() {
+      const sel = document.getElementById("evalSelect");
+      sel.innerHTML = "";
+      profiles.forEach(p => {
+        const o = document.createElement("option");
+        o.value = p.slug;
+        o.textContent = p.label;
+        if (p.slug === activeSlug) o.selected = true;
+        sel.appendChild(o);
+      });
+      document.getElementById("slugLabel").textContent = "(Ekspor: validasi_30_" + activeSlug + ".csv)";
+    }
+
+    function renderCard() {
+      const doneCnt = CAFES.filter(c => isComplete(getRec(c.val_id))).length;
+      const pct = Math.round((doneCnt / CAFES.length) * 100);
+      document.getElementById("progressText").textContent = doneCnt + " / " + CAFES.length + " selesai (" + pct + "%)";
+      document.getElementById("progressBarFill").style.width = pct + "%";
+
+      document.querySelectorAll(".pill-tab").forEach(b => {
+        const f = b.getAttribute("data-filter");
+        b.classList.toggle("active", f === curFilter);
+        if (f === "todo") b.textContent = "Belum (" + (CAFES.length - doneCnt) + ")";
+        if (f === "done") b.textContent = "Sudah (" + doneCnt + ")";
+      });
+
+      const list = getFiltered();
+      const jump = document.getElementById("jumpSelect");
+      jump.innerHTML = "";
+      if (list.length === 0) {
+        jump.innerHTML = "<option value=''>Kosong</option>";
+        document.getElementById("cafeNameLabel").textContent = "Tidak ada kafe di filter ini.";
+        document.getElementById("cafeAddrLabel").textContent = "Pilih filter 'Semua (30)' di atas.";
+        document.getElementById("rubricList").innerHTML = "";
+        return;
+      }
+
+      if (!list.some(c => c.val_id === curId)) curId = list[0].val_id;
+      list.forEach(c => {
+        const o = document.createElement("option");
+        o.value = c.val_id;
+        o.textContent = (isComplete(getRec(c.val_id)) ? "[OK] " : "[ ] ") + c.val_id + " - " + c.place_name.slice(0, 26);
+        if (c.val_id === curId) o.selected = true;
+        jump.appendChild(o);
+      });
+
+      const idx = Math.max(0, list.findIndex(c => c.val_id === curId));
+      const item = list[idx];
+      curId = item.val_id;
+      const rec = getRec(curId);
+      const complete = isComplete(rec);
+
+      document.getElementById("badgeValId").textContent = item.val_id;
+      document.getElementById("badgeKec").textContent = item.kecamatan;
+      const st = document.getElementById("badgeStatus");
+      st.textContent = complete ? "Lengkap (5/5)" : "Belum Lengkap";
+      st.className = "badge " + (complete ? "badge-done" : "badge-todo");
+      document.getElementById("posLabel").textContent = (idx + 1) + " / " + list.length;
+
+      document.getElementById("cafeNameLabel").textContent = item.place_name;
+      document.getElementById("cafeAddrLabel").textContent = item.address;
+      document.getElementById("mapsLink").href = item.maps_url;
+
+      const wrap = document.getElementById("rubricList");
+      wrap.innerHTML = "";
+      CRITERIA.forEach(cr => {
+        const row = document.createElement("div");
+        row.className = "rubric-row";
+        const info = document.createElement("div");
+        info.className = "rubric-info";
+        info.innerHTML = "<div class='rubric-title'></div><div class='rubric-hint'></div>";
+        info.querySelector(".rubric-title").textContent = cr.title;
+        info.querySelector(".rubric-hint").textContent = cr.hint;
+
+        const grp = document.createElement("div");
+        grp.className = "scale-group";
+        ["1", "2", "3", "4", "5"].forEach(num => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scale-btn" + (String(rec[cr.key]) === num ? " selected" : "");
+          btn.textContent = num;
+          btn.addEventListener("click", () => {
+            const next = Object.assign({}, getRec(curId), { [cr.key]: num, reviewed: true });
+            dataMap[curId] = next;
+            saveData();
+            renderCard();
+          });
+          grp.appendChild(btn);
+        });
+
+        row.appendChild(info);
+        row.appendChild(grp);
+        wrap.appendChild(row);
+      });
+
+      const nEl = document.getElementById("notesInput");
+      nEl.value = rec.catatan || "";
+      nEl.oninput = () => {
+        const next = Object.assign({}, getRec(curId), { catatan: nEl.value });
+        dataMap[curId] = next;
+        saveData();
+      };
+
+      document.getElementById("prevBtn").disabled = idx === 0;
+      document.getElementById("saveNextBtn").textContent = idx >= list.length - 1 ? "Simpan Item Ini" : "Simpan & Lanjut ->";
+    }
+
+    function csvEsc(v) {
+      const s = String(v == null ? "" : v);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function downloadCsv() {
+      const hdr = ["val_id", "place_name", "kecamatan", "address", "maps_url", "dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc", "catatan", "evaluator"];
+      const lines = [hdr.join(",")];
+      CAFES.forEach(c => {
+        const r = getRec(c.val_id);
+        lines.push([c.val_id, c.place_name, c.kecamatan, c.address, c.maps_url, r.dukungan_kerja || "", r.kenyamanan || "", r.fasilitas || "", r.akses || "", r.kelayakan_wfc || "", r.catatan || "", activeSlug].map(csvEsc).join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "validasi_30_" + activeSlug + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("CSV diunduh: validasi_30_" + activeSlug + ".csv");
+    }
+
+    function parseCsv(text) {
+      const clean = String(text || "").replace(/^\uFEFF/, "");
+      const rows = []; let row = []; let field = ""; let inQ = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQ) {
+          if (ch === '"' && clean[i + 1] === '"') { field += '"'; i++; }
+          else if (ch === '"') inQ = false;
+          else field += ch;
+        } else {
+          if (ch === '"') inQ = true;
+          else if (ch === ",") { row.push(field); field = ""; }
+          else if (ch === "\r") { if (clean[i + 1] === "\n") i++; row.push(field); rows.push(row); row = []; field = ""; }
+          else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+          else field += ch;
+        }
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    document.getElementById("evalSelect").addEventListener("change", e => {
+      activeSlug = e.target.value;
+      sSet("wfc_val30_active_v1", activeSlug);
+      loadData(activeSlug);
+      curId = CAFES[0].val_id;
+      renderSelects();
+      renderCard();
+    });
+
+    document.getElementById("addEvalBtn").addEventListener("click", () => {
+      const nm = window.prompt("Masukkan nama penilai baru:");
+      if (!nm || !nm.trim()) return;
+      const slug = slugify(nm);
+      if (!profiles.some(p => p.slug === slug)) {
+        profiles.push({ slug, label: nm.trim() });
+        sSet(PROFILES_KEY, JSON.stringify(profiles));
+      }
+      activeSlug = slug;
+      sSet("wfc_val30_active_v1", activeSlug);
+      loadData(activeSlug);
+      curId = CAFES[0].val_id;
+      renderSelects();
+      renderCard();
+    });
+
+    document.querySelectorAll(".pill-tab").forEach(b => {
+      b.addEventListener("click", () => { curFilter = b.getAttribute("data-filter"); renderCard(); });
+    });
+
+    document.getElementById("jumpSelect").addEventListener("change", e => {
+      if (e.target.value) { curId = e.target.value; renderCard(); }
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const list = getFiltered();
+      const idx = list.findIndex(c => c.val_id === curId);
+      if (idx > 0) { curId = list[idx - 1].val_id; renderCard(); }
+    });
+
+    document.getElementById("saveNextBtn").addEventListener("click", () => {
+      const list = getFiltered();
+      const idx = list.findIndex(c => c.val_id === curId);
+      if (idx < 0) return;
+      const rec = getRec(curId);
+      rec.reviewed = true;
+      rec.catatan = document.getElementById("notesInput").value || "";
+      dataMap[curId] = rec;
+      saveData();
+      showToast("Tersimpan (" + curId + ")");
+      if (curFilter === "todo") {
+        const nl = getFiltered();
+        if (nl.length) curId = nl[Math.min(idx, nl.length - 1)].val_id;
+      } else if (idx < list.length - 1) {
+        curId = list[idx + 1].val_id;
+      }
+      renderCard();
+    });
+
+    document.getElementById("downloadBtn").addEventListener("click", downloadCsv);
+    document.getElementById("importCsvBtn").addEventListener("click", () => document.getElementById("importCsvInput").click());
+    document.getElementById("importCsvInput").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        const rows = parseCsv(String(rd.result || ""));
+        if (rows.length < 2) return;
+        const hdr = rows[0].map(h => h.trim());
+        const idxMap = {}; hdr.forEach((h, i) => { idxMap[h] = i; });
+        let n = 0;
+        for (let r = 1; r < rows.length; r++) {
+          const cols = rows[r];
+          const vid = (cols[idxMap.val_id] || "").trim();
+          if (!vid) continue;
+          const obj = {
+            dukungan_kerja: (cols[idxMap.dukungan_kerja] || "").trim(),
+            kenyamanan: (cols[idxMap.kenyamanan] || "").trim(),
+            fasilitas: (cols[idxMap.fasilitas] || "").trim(),
+            akses: (cols[idxMap.akses] || "").trim(),
+            kelayakan_wfc: (cols[idxMap.kelayakan_wfc] || "").trim(),
+            catatan: (cols[idxMap.catatan] || "").trim(),
+            reviewed: true
+          };
+          if (obj.dukungan_kerja || obj.kenyamanan || obj.fasilitas || obj.akses || obj.kelayakan_wfc || obj.catatan) {
+            dataMap[vid] = obj;
+            n++;
+          }
+        }
+        saveData();
+        renderCard();
+        showToast("Berhasil impor " + n + " baris.");
+      };
+      rd.readAsText(f, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!window.confirm("Reset seluruh penilaian untuk " + activeSlug + "?")) return;
+      sDel(DATA_PREFIX + activeSlug);
+      dataMap = {};
+      curId = CAFES[0].val_id;
+      renderCard();
+    });
+
+    loadData(activeSlug);
+    renderSelects();
+    renderCard();
+  </script>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const MODE = "validasi_30_kafe";
+      const OTHER_URL = MODE === "anotasi_150" ? "./validasi_30_kafe.html" : "./anotasi_150.html";
+      const OTHER_LABEL = MODE === "anotasi_150" ? "Lanjut ke Validasi 30 Kafe" : "Lanjut ke Anotasi 150 Ulasan";
+      const ACTIVE_KEY = "wfc_suite_active_annotator";
+      const SUBMITTED_PREFIX = "wfc_suite_submitted_v1::";
+
+      function getCurrentSlugAndLabel() {
+        const sel = document.getElementById(MODE === "anotasi_150" ? "annotatorSelect" : "evalSelect");
+        if (sel && sel.value) {
+          const opt = sel.options[sel.selectedIndex];
+          return { slug: sel.value, label: opt ? opt.textContent : sel.value };
+        }
+        return { slug: "penilai", label: "Penilai" };
+      }
+
+      // Keep shared Home identity synced if user switches/adds annotator inside form
+      const selEl = document.getElementById(MODE === "anotasi_150" ? "annotatorSelect" : "evalSelect");
+      if (selEl) {
+        selEl.addEventListener("change", () => {
+          try { window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(getCurrentSlugAndLabel())); } catch (e) {}
+        });
+      }
+
+      // Top navigation banner (Home & switch form)
+      const appEl = document.querySelector(".app");
+      if (appEl) {
+        const navBar = document.createElement("div");
+        navBar.className = "card";
+        navBar.style.cssText = "display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;";
+        navBar.innerHTML =
+          '<a id="suiteHomeLink" href="./index.html" style="font-size:13.5px;font-weight:600;text-decoration:none;color:#1d4ed8;">&larr; Kembali ke Halaman Home</a>' +
+          '<a id="suiteSwitchLink" href="' + OTHER_URL + '" style="font-size:13px;font-weight:600;text-decoration:none;color:#1c1917;background:#faf8f4;border:1px solid #e2ddd3;padding:6px 11px;border-radius:8px;">' + OTHER_LABEL + ' &rarr;</a>';
+        appEl.insertBefore(navBar, appEl.firstChild);
+
+        const switchLink = document.getElementById("suiteSwitchLink");
+        if (switchLink) {
+          switchLink.addEventListener("click", () => {
+            const cur = getCurrentSlugAndLabel();
+            try { window.localStorage.setItem(ACTIVE_KEY, JSON.stringify(cur)); } catch (e) {}
+            switchLink.href = OTHER_URL + "?annotator=" + encodeURIComponent(cur.slug) + "&name=" + encodeURIComponent(cur.label);
+          });
+        }
+      }
+
+      // Add Submit to Google Sheets + Download JSON bar inside nav-footer
+      const navFooter = document.querySelector(".nav-footer");
+      if (navFooter) {
+        const extraWrap = document.createElement("div");
+        extraWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;margin-top:8px;padding-top:10px;border-top:1px dashed #e2ddd3;justify-content:space-between;";
+
+        const leftInfo = document.createElement("div");
+        leftInfo.id = "suiteSubmitMsg";
+        leftInfo.style.cssText = "font-size:12.5px;color:#6b655c;";
+        leftInfo.textContent = "Setelah selesai, kirim hasil langsung ke Google Sheets atau unduh JSON/CSV.";
+
+        const btnGroup = document.createElement("div");
+        btnGroup.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;";
+
+        const jsonBtn = document.createElement("button");
+        jsonBtn.type = "button";
+        jsonBtn.textContent = "Download JSON";
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "button";
+        submitBtn.className = "btn-primary";
+        submitBtn.textContent = "Kirim Hasil ke Google Sheets";
+
+        btnGroup.appendChild(jsonBtn);
+        btnGroup.appendChild(submitBtn);
+        extraWrap.appendChild(leftInfo);
+        extraWrap.appendChild(btnGroup);
+        navFooter.appendChild(extraWrap);
+
+        function buildSuitePayload() {
+          const slug = MODE === "anotasi_150"
+            ? (window.localStorage.getItem("wfc_gold150_active_slug_v1") || "penilai")
+            : (window.localStorage.getItem("wfc_val30_active_v1") || "penilai");
+          const dataKey = (MODE === "anotasi_150" ? "wfc_gold150_data_v1::" : "wfc_val30_data_v1::") + slug;
+          const stored = JSON.parse(window.localStorage.getItem(dataKey) || "{}");
+          const submittedAt = new Date().toISOString();
+
+          if (MODE === "anotasi_150") {
+            const rows = SAMPLES.map(s => {
+              const r = stored[s.sample_id] || {};
+              return {
+                sample_id: s.sample_id,
+                place_name: s.place_name,
+                rating: s.rating,
+                estimated_year: s.estimated_year,
+                review_text: s.review_text,
+                workspace: r.workspace || "",
+                comfort: r.comfort || "",
+                affordability: r.affordability || "",
+                menu_service: r.menu_service || "",
+                facilities_access: r.facilities_access || "",
+                catatan: r.catatan || "",
+                annotator: slug
+              };
+            });
+            const completed = rows.filter(x => stored[x.sample_id] && stored[x.sample_id].reviewed).length;
+            return { form_type: "anotasi_150", annotator: slug, submitted_at: submittedAt, completed_count: completed, total_items: rows.length, rows };
+          } else {
+            const reqKeys = ["dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc"];
+            const rows = CAFES.map(c => {
+              const r = stored[c.val_id] || {};
+              return {
+                val_id: c.val_id,
+                place_name: c.place_name,
+                kecamatan: c.kecamatan,
+                address: c.address,
+                maps_url: c.maps_url,
+                dukungan_kerja: r.dukungan_kerja || "",
+                kenyamanan: r.kenyamanan || "",
+                fasilitas: r.fasilitas || "",
+                akses: r.akses || "",
+                kelayakan_wfc: r.kelayakan_wfc || "",
+                catatan: r.catatan || "",
+                evaluator: slug
+              };
+            });
+            const completed = rows.filter(x => reqKeys.every(k => ["1", "2", "3", "4", "5"].includes(String(x[k] || "")))).length;
+            return { form_type: "validasi_30_kafe", annotator: slug, submitted_at: submittedAt, completed_count: completed, total_items: rows.length, rows };
+          }
+        }
+
+        function downloadJsonBackup(payload) {
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = MODE + "_" + payload.annotator + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+
+        jsonBtn.addEventListener("click", () => {
+          const payload = buildSuitePayload();
+          downloadJsonBackup(payload);
+          leftInfo.style.color = "#15803d";
+          leftInfo.textContent = "JSON diunduh (" + payload.completed_count + "/" + payload.total_items + " item terisi).";
+        });
+
+        submitBtn.addEventListener("click", async () => {
+          const payload = buildSuitePayload();
+          if (payload.completed_count === 0) {
+            window.alert("Belum ada item yang diisi untuk dikirim.");
+            return;
+          }
+          if (payload.completed_count < payload.total_items) {
+            const ok = window.confirm("Baru " + payload.completed_count + " dari " + payload.total_items + " item yang terisi. Tetap kirim sekarang?");
+            if (!ok) return;
+          }
+          const webhookUrl = (window.ANNOTATOR_CONFIG && window.ANNOTATOR_CONFIG.sheetsWebhookUrl || "").trim();
+          if (!webhookUrl) {
+            window.alert("URL Google Sheets belum diisi di config.js. File JSON akan diunduh otomatis sebagai cadangan.");
+            downloadJsonBackup(payload);
+            return;
+          }
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Mengirim ke Google Sheets...";
+          leftInfo.style.color = "#1d4ed8";
+          leftInfo.textContent = "Sedang mengirim " + payload.rows.length + " baris...";
+
+          try {
+            await fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(payload)
+            });
+            const stamp = new Date().toLocaleString("id-ID");
+            window.localStorage.setItem(
+              SUBMITTED_PREFIX + MODE + "::" + payload.annotator,
+              JSON.stringify({ at: stamp, count: payload.completed_count })
+            );
+            leftInfo.style.color = "#15803d";
+            leftInfo.textContent = "Terkirim ke Google Sheets (" + payload.completed_count + "/" + payload.total_items + " item). Terima kasih!";
+            submitBtn.textContent = "Terkirim! (Kirim Ulang)";
+          } catch (err) {
+            leftInfo.style.color = "#b91c1c";
+            leftInfo.textContent = "Gagal mengirim via internet. Silakan unduh JSON/CSV dan kirim manual.";
+            downloadJsonBackup(payload);
+            submitBtn.textContent = "Kirim Hasil ke Google Sheets";
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
