@@ -775,6 +775,46 @@
       const OTHER_LABEL = MODE === "anotasi_150" ? "Lanjut ke Validasi 30 Kafe" : "Lanjut ke Anotasi 150 Ulasan";
       const ACTIVE_KEY = "wfc_suite_active_annotator";
       const SUBMITTED_PREFIX = "wfc_suite_submitted_v1::";
+      const SESSION_KEY = "wfc_suite_session_id";
+      const OPEN_LOG_PREFIX = "wfc_suite_logged_open::";
+
+      function getSuiteSessionId() {
+        try {
+          let sid = window.sessionStorage.getItem(SESSION_KEY);
+          if (!sid) {
+            sid = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+            window.sessionStorage.setItem(SESSION_KEY, sid);
+          }
+          return sid;
+        } catch (e) {
+          return "s_" + Date.now().toString(36);
+        }
+      }
+
+      function getDeviceSummary() {
+        try {
+          const ua = navigator.userAgent || "";
+          let os = "Other";
+          if (/Android/i.test(ua)) os = "Android";
+          else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+          else if (/Windows/i.test(ua)) os = "Windows";
+          else if (/Macintosh|Mac OS X/i.test(ua)) os = "macOS";
+          else if (/Linux/i.test(ua)) os = "Linux";
+          return os + " / " + (window.innerWidth || 0) + "px";
+        } catch (e) {
+          return "Unknown";
+        }
+      }
+
+      function getActiveLabel(slug) {
+        const cur = getCurrentSlugAndLabel();
+        if (cur.slug === slug && cur.label) return cur.label;
+        try {
+          const saved = JSON.parse(window.localStorage.getItem(ACTIVE_KEY) || "null");
+          if (saved && saved.slug === slug && saved.label) return saved.label;
+        } catch (e) {}
+        return slug;
+      }
 
       function getCurrentSlugAndLabel() {
         const sel = document.getElementById(MODE === "anotasi_150" ? "annotatorSelect" : "evalSelect");
@@ -847,6 +887,9 @@
           const slug = MODE === "anotasi_150"
             ? (window.localStorage.getItem("wfc_gold150_active_slug_v1") || "penilai")
             : (window.localStorage.getItem("wfc_val30_active_v1") || "penilai");
+          const label = getActiveLabel(slug);
+          const sessionId = getSuiteSessionId();
+          const deviceInfo = getDeviceSummary();
           const dataKey = (MODE === "anotasi_150" ? "wfc_gold150_data_v1::" : "wfc_val30_data_v1::") + slug;
           const stored = JSON.parse(window.localStorage.getItem(dataKey) || "{}");
           const submittedAt = new Date().toISOString();
@@ -870,7 +913,18 @@
               };
             });
             const completed = rows.filter(x => stored[x.sample_id] && stored[x.sample_id].reviewed).length;
-            return { form_type: "anotasi_150", annotator: slug, submitted_at: submittedAt, completed_count: completed, total_items: rows.length, rows };
+            return {
+              event: "submit",
+              session_id: sessionId,
+              form_type: "anotasi_150",
+              annotator: slug,
+              annotator_label: label,
+              submitted_at: submittedAt,
+              completed_count: completed,
+              total_items: rows.length,
+              device_info: deviceInfo,
+              rows
+            };
           } else {
             const reqKeys = ["dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc"];
             const rows = CAFES.map(c => {
@@ -891,9 +945,52 @@
               };
             });
             const completed = rows.filter(x => reqKeys.every(k => ["1", "2", "3", "4", "5"].includes(String(x[k] || "")))).length;
-            return { form_type: "validasi_30_kafe", annotator: slug, submitted_at: submittedAt, completed_count: completed, total_items: rows.length, rows };
+            return {
+              event: "submit",
+              session_id: sessionId,
+              form_type: "validasi_30_kafe",
+              annotator: slug,
+              annotator_label: label,
+              submitted_at: submittedAt,
+              completed_count: completed,
+              total_items: rows.length,
+              device_info: deviceInfo,
+              rows
+            };
           }
         }
+
+        function logFormOpenOnce() {
+          const webhookUrl = (window.ANNOTATOR_CONFIG && window.ANNOTATOR_CONFIG.sheetsWebhookUrl || "").trim();
+          if (!webhookUrl) return;
+          const payload = buildSuitePayload();
+          const flagKey = OPEN_LOG_PREFIX + payload.session_id + "::" + MODE + "::" + payload.annotator;
+          try {
+            if (window.sessionStorage.getItem(flagKey) === "1") return;
+            window.sessionStorage.setItem(flagKey, "1");
+          } catch (e) {}
+          try {
+            fetch(webhookUrl, {
+              method: "POST",
+              mode: "no-cors",
+              keepalive: true,
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                event: "open_form",
+                session_id: payload.session_id,
+                form_type: payload.form_type,
+                annotator: payload.annotator,
+                annotator_label: payload.annotator_label,
+                completed_count: payload.completed_count,
+                total_items: payload.total_items,
+                submitted_at: payload.submitted_at,
+                device_info: payload.device_info
+              })
+            }).catch(() => {});
+          } catch (e) {}
+        }
+
+        logFormOpenOnce();
 
         function downloadJsonBackup(payload) {
           const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8;" });

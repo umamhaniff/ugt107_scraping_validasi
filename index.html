@@ -268,10 +268,74 @@
   <script>
     const ACTIVE_KEY = "wfc_suite_active_annotator";
     const SUBMITTED_PREFIX = "wfc_suite_submitted_v1::";
+    const SESSION_KEY = "wfc_suite_session_id";
+    const OPEN_LOG_PREFIX = "wfc_suite_logged_open::";
 
     function slugify(name) {
       const s = String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
       return s || "penilai";
+    }
+
+    function getSuiteSessionId() {
+      try {
+        let sid = window.sessionStorage.getItem(SESSION_KEY);
+        if (!sid) {
+          sid = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+          window.sessionStorage.setItem(SESSION_KEY, sid);
+        }
+        return sid;
+      } catch (e) {
+        return "s_" + Date.now().toString(36);
+      }
+    }
+
+    function getDeviceSummary() {
+      try {
+        const ua = navigator.userAgent || "";
+        let os = "Other";
+        if (/Android/i.test(ua)) os = "Android";
+        else if (/iPhone|iPad|iPod/i.test(ua)) os = "iOS";
+        else if (/Windows/i.test(ua)) os = "Windows";
+        else if (/Macintosh|Mac OS X/i.test(ua)) os = "macOS";
+        else if (/Linux/i.test(ua)) os = "Linux";
+        return os + " / " + (window.innerWidth || 0) + "px";
+      } catch (e) {
+        return "Unknown";
+      }
+    }
+
+    function getProgressCounts(slug) {
+      const d1 = readJson("wfc_gold150_data_v1::" + slug, {});
+      const c1 = Object.values(d1).filter(r => r && r.reviewed).length;
+      const d2 = readJson("wfc_val30_data_v1::" + slug, {});
+      const reqKeys = ["dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc"];
+      const c2 = Object.values(d2).filter(r => r && reqKeys.every(k => ["1", "2", "3", "4", "5"].includes(String(r[k] || "")))).length;
+      return { c1, c2 };
+    }
+
+    function sendSessionLog(eventName, formType, completedCount, totalItems) {
+      const url = (window.ANNOTATOR_CONFIG && window.ANNOTATOR_CONFIG.sheetsWebhookUrl || "").trim();
+      if (!url) return;
+      const id = loadActiveIdentity();
+      try {
+        fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            event: eventName,
+            session_id: getSuiteSessionId(),
+            form_type: formType,
+            annotator: id.slug,
+            annotator_label: id.label,
+            completed_count: completedCount,
+            total_items: totalItems,
+            submitted_at: new Date().toISOString(),
+            device_info: getDeviceSummary()
+          })
+        }).catch(() => {});
+      } catch (e) {}
     }
 
     function readJson(key, fallback) {
@@ -317,9 +381,9 @@
       document.getElementById("openForm1Btn").href = "./anotasi_150.html" + q;
       document.getElementById("openForm2Btn").href = "./validasi_30_kafe.html" + q;
 
+      const { c1, c2 } = getProgressCounts(id.slug);
+
       // Form 1 progress
-      const d1 = readJson("wfc_gold150_data_v1::" + id.slug, {});
-      const c1 = Object.values(d1).filter(r => r && r.reviewed).length;
       const pct1 = Math.min(100, Math.round((c1 / 150) * 100));
       document.getElementById("p1Text").textContent = c1 + " / 150 selesai";
       document.getElementById("p1Pct").textContent = pct1 + "%";
@@ -335,9 +399,6 @@
       }
 
       // Form 2 progress
-      const d2 = readJson("wfc_val30_data_v1::" + id.slug, {});
-      const reqKeys = ["dukungan_kerja", "kenyamanan", "fasilitas", "akses", "kelayakan_wfc"];
-      const c2 = Object.values(d2).filter(r => r && reqKeys.every(k => ["1", "2", "3", "4", "5"].includes(String(r[k] || "")))).length;
       const pct2 = Math.min(100, Math.round((c2 / 30) * 100));
       document.getElementById("p2Text").textContent = c2 + " / 30 selesai";
       document.getElementById("p2Pct").textContent = pct2 + "%";
@@ -353,16 +414,37 @@
       }
     }
 
-    document.getElementById("saveNameBtn").addEventListener("click", () => {
-      saveActiveIdentity(document.getElementById("nameInput").value);
+    function handleSaveIdentity() {
+      const id = saveActiveIdentity(document.getElementById("nameInput").value);
       refreshCards();
-    });
+      const { c1, c2 } = getProgressCounts(id.slug);
+      sendSessionLog("set_identity", "portal_home", c1 + c2, 180);
+    }
+
+    document.getElementById("saveNameBtn").addEventListener("click", handleSaveIdentity);
 
     document.getElementById("nameInput").addEventListener("keydown", e => {
       if (e.key === "Enter") {
-        saveActiveIdentity(document.getElementById("nameInput").value);
-        refreshCards();
+        handleSaveIdentity();
       }
+    });
+
+    document.getElementById("openForm1Btn").addEventListener("click", () => {
+      const id = loadActiveIdentity();
+      const { c1 } = getProgressCounts(id.slug);
+      try {
+        window.sessionStorage.setItem(OPEN_LOG_PREFIX + getSuiteSessionId() + "::anotasi_150::" + id.slug, "1");
+      } catch (e) {}
+      sendSessionLog("open_form", "anotasi_150", c1, 150);
+    });
+
+    document.getElementById("openForm2Btn").addEventListener("click", () => {
+      const id = loadActiveIdentity();
+      const { c2 } = getProgressCounts(id.slug);
+      try {
+        window.sessionStorage.setItem(OPEN_LOG_PREFIX + getSuiteSessionId() + "::validasi_30_kafe::" + id.slug, "1");
+      } catch (e) {}
+      sendSessionLog("open_form", "validasi_30_kafe", c2, 30);
     });
 
     renderWebhookBanner();
